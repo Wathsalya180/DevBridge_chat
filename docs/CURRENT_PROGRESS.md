@@ -35,12 +35,14 @@
 
 ## 11.4 Database progress
 
-<badge color="warning">Not yet confirmed installed</badge>
+<badge color="warning">Installed; verification pending</badge>
 
-- PostgreSQL was not installed at the last confirmed update.
-- The user had begun downloading the installer, but later clarified installation had not yet happened.
-- Do not assume a working local PostgreSQL instance or schema.
-- The partner can continue UI/API work with clearly labelled mock JSON while database setup is pending.
+- The user confirmed that PostgreSQL has now been installed on their Windows computer.
+- The command-line tool and server status have not yet been verified.
+- Next verification step: run `psql --version` in PowerShell. If the command is not recognized, check whether PostgreSQL's `bin` directory is on PATH.
+- PostgreSQL server connection, database creation, credentials configuration, and application integration are not yet confirmed.
+- Do not assume a working DevBridge database or schema.
+- The partner can continue UI/API work with clearly labelled mock JSON while database configuration is pending.
 
 ## 11.5 Agreed product decisions
 
@@ -59,7 +61,8 @@
 
 ## 11.6 Open decisions / blockers
 
-- Confirm PostgreSQL installation and connection.
+- Verify PostgreSQL command-line access and server connection.
+- Create the local DevBridge database and configure a private connection string.
 - Finalize initial ER diagram and SQLAlchemy/Alembic setup.
 - Decide exact auth approach and role model.
 - Decide whether unverified companies may publish demo projects.
