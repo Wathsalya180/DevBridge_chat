@@ -1,0 +1,102 @@
+# 3. System Architecture
+
+## 3.1 High-level view
+
+The intended architecture separates the client application, API/business logic, database and AI assessment integration.
+
+```text
+                 +---------------------------+
+                 |       Users               |
+                 | Developer / Company / Admin|
+                 +-------------+-------------+
+                               |
+                     Web / Mobile Client
+                               |
+                  Expo + React Native + TS
+                               |
+                         REST API
+                               |
+                       FastAPI Backend
+             +-----------------+------------------+
+             |                 |                  |
+        Auth & Roles      Project Services   Submission /
+                                              Evaluation
+             |                 |                  |
+             +-----------------+------------------+
+                               |
+                         PostgreSQL
+                               |
+                  AI assessment integration
+                   (called by backend only)
+```
+
+This is a conceptual view, not a finalized deployment diagram. It does not imply that every module or integration has already been implemented.
+
+## 3.2 Frontend
+
+**Planned stack:** Expo, React Native, TypeScript and Expo Router.
+
+Responsibilities:
+- Render role-specific screens and navigation.
+- Collect and validate user input at the client level.
+- Call backend REST endpoints.
+- Display project details, submission status and evaluation reports.
+- Handle loading, empty, success and error states.
+- Never contain private AI-provider keys or database credentials.
+
+The current direction is to share web/mobile code where practical. Complex web-only company dashboards may be reconsidered if shared components become unsuitable.
+
+## 3.3 Backend
+
+**Planned stack:** Python and FastAPI.
+
+Responsibilities:
+- Expose REST endpoints.
+- Authenticate users and authorize role-specific actions.
+- Validate incoming data.
+- Apply business rules.
+- Coordinate database access.
+- Accept and normalize submissions.
+- Call AI assessment services from the server.
+- Return structured reports and errors.
+
+The backend is the authority for permissions, eligibility and scores. Client-side checks are not sufficient security controls.
+
+## 3.4 Database
+
+**Planned database:** PostgreSQL.
+
+The database will persist users, profiles, organizations, verification, projects, rubrics, submissions, evaluations, performance records and subscription/access state as the detailed schema is designed. See [Database Design](DATABASE_DESIGN.md).
+
+SQLAlchemy is the proposed ORM and Alembic the proposed migration tool. Confirm actual dependency/configuration status in the progress document.
+
+## 3.5 AI assessment boundary
+
+AI calls must be made from backend services. The frontend must not receive provider secrets. The assessment pipeline should:
+1. Validate the submission source.
+2. Obtain files through an approved ingestion path.
+3. Normalize the files into an internal representation.
+4. Select relevant files within size/type limits.
+5. Send the rubric and permitted content to the assessment service.
+6. Validate and store the structured result.
+7. Present the report with a clear indication of what was and was not checked.
+
+The MVP should statically inspect code and documentation. Do not run untrusted code on the API server. A future execution feature requires isolated infrastructure, resource limits, network restrictions and security review.
+
+## 3.6 Integrations
+
+- GitHub: initial public repository submission path; private access is later work.
+- ZIP upload: alternate submission path, with strict validation and safe extraction.
+- AI provider: provider and model selection TBD.
+- Payment provider: TBD; do not simulate real payment success in production.
+
+## 3.7 Security principles
+
+- Keep secrets in environment variables or a secure secret manager.
+- Commit a safe `.env.example`, never a real `.env`.
+- Validate GitHub URLs and uploaded archives.
+- Prevent path traversal and archive-bomb risks.
+- Apply role and ownership checks on the backend.
+- Limit file sizes and accepted file types.
+- Avoid exposing private repository content or evaluation data to unauthorized users.
+- Log important administrative and subscription events without logging secrets.
