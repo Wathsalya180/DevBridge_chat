@@ -35,7 +35,7 @@
 
 ## 11.4 Database progress
 
-<badge color="success">PostgreSQL installed, authenticated and database created</badge>
+<badge color="success">PostgreSQL installed, authenticated and database connection verified</badge>
 
 - User confirmed PostgreSQL 18 was installed on Windows.
 - Direct execution confirmed the installed command-line client: `psql (PostgreSQL) 18.7`.
@@ -45,8 +45,9 @@
 - After the password reset, both localhost rules were restored to `scram-sha-256` and the PostgreSQL 18 Windows service was restarted. Do not leave `trust` enabled.
 - A subsequent `psql -U postgres -h localhost` login succeeded, confirming password authentication after restoration.
 - The `devbridge` database was created and appeared in the output of `\l`; its owner is `postgres`, encoding is UTF8.
-- Still to verify: connect to the new database using `\c devbridge`, then configure a private application connection string and integrate the backend.
-- No application tables/schema or SQLAlchemy/Alembic integration are confirmed yet. Do not assume these are implemented.
+- The user successfully connected to the database with `\c devbridge`; psql confirmed: “You are now connected to database "devbridge" as user "postgres".” The prompt changed to `devbridge=#`.
+- This verifies the PostgreSQL server, password authentication and empty DevBridge database connection. It does not yet verify application-level connectivity.
+- No application tables/schema or SQLAlchemy/Alembic integration are confirmed yet.
 - Do not commit database passwords or other secrets. Use a local environment file excluded from Git.
 
 ## 11.5 Agreed product decisions
@@ -66,7 +67,6 @@
 
 ## 11.6 Open decisions / blockers
 
-- Verify connection to the `devbridge` database using `\c devbridge`.
 - Configure a private backend connection string without committing credentials.
 - Finalize initial ER diagram and SQLAlchemy/Alembic setup.
 - Decide exact auth approach and role model.
