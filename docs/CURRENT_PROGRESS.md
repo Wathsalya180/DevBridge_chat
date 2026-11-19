@@ -21,15 +21,18 @@
 
 ## 11.3 Backend progress
 
-<badge color="success">Basic API tested</badge>
+<badge color="success">Basic API tested; database libraries installed</badge>
 
-- Python virtual environment created under `backend/.venv`.
+- Python virtual environment created under `backend/.venv` and activated for package installation.
+- Python version in the environment: 3.15.0.
 - FastAPI and Uvicorn installed.
 - The optional `uvicorn[standard]` installation initially encountered a PyYAML build issue under the then-used Python 3.15 environment; installing `fastapi` and `uvicorn` without the extras succeeded.
 - FastAPI application entry point: `backend/app/main.py`.
 - General router: `backend/app/routes/general.py`.
 - GET `/` returns a welcome message and backend-running status.
 - The endpoint and FastAPI `/docs` were opened and tested locally.
+- SQLAlchemy 2.1.9, Psycopg 3.3.9 (including binary distribution), Alembic 1.20.1 and python-dotenv 1.2.4 were successfully installed in the backend virtual environment.
+- These database libraries are installed only; database connection code, ORM models, migrations and application-level connection testing are not yet confirmed.
 - The initial backend structure was prepared for Git. Confirm the latest application-repository commit if exact remote state is needed.
 - Authentication, project APIs, database integration and AI evaluation are not yet confirmed implemented.
 
@@ -46,6 +49,7 @@
 - A subsequent `psql -U postgres -h localhost` login succeeded, confirming password authentication after restoration.
 - The `devbridge` database was created and appeared in the output of `\l`; its owner is `postgres`, encoding is UTF8.
 - The user successfully connected to the database with `\c devbridge`; psql confirmed: “You are now connected to database "devbridge" as user "postgres".” The prompt changed to `devbridge=#`.
+- Running `\dt` reported no tables, which is expected because no application schema has been created yet.
 - This verifies the PostgreSQL server, password authentication and empty DevBridge database connection. It does not yet verify application-level connectivity.
 - No application tables/schema or SQLAlchemy/Alembic integration are confirmed yet.
 - Do not commit database passwords or other secrets. Use a local environment file excluded from Git.
@@ -67,8 +71,11 @@
 
 ## 11.6 Open decisions / blockers
 
+- Update and verify `backend/requirements.txt` with the newly installed dependencies.
+- Check that the root Git ignore rules exclude the local environment file before creating it.
 - Configure a private backend connection string without committing credentials.
-- Finalize initial ER diagram and SQLAlchemy/Alembic setup.
+- Implement and test SQLAlchemy database connectivity.
+- Finalize initial ER diagram and Alembic migration setup.
 - Decide exact auth approach and role model.
 - Decide whether unverified companies may publish demo projects.
 - Define rubric versioning and submission retry rules.
