@@ -35,12 +35,13 @@
 
 ## 11.4 Database progress
 
-<badge color="warning">PostgreSQL installed; PATH configuration pending</badge>
+<badge color="success">PostgreSQL client PATH verified</badge>
 
 - User confirmed PostgreSQL 18 was installed on Windows.
 - Direct execution confirmed the installed command-line client: `psql (PostgreSQL) 18.7`.
 - The executable exists at `C:\Program Files\PostgreSQL\18\bin\psql.exe`.
-- Running `psql` by name was not recognized, so the PostgreSQL `bin` directory still needs to be added to the Windows PATH environment variable.
+- The Windows PATH was corrected to `C:\\Program Files\\PostgreSQL\\18\\bin`.
+- In a newly opened CMD window, `psql --version` succeeded and returned `psql (PostgreSQL) 18.7`.
 - PostgreSQL server connection, service status, database creation, credentials configuration, and application integration are not yet confirmed.
 - Do not assume a working DevBridge database or schema.
 - The partner can continue UI/API work with clearly labelled mock JSON while database configuration is pending.
@@ -62,7 +63,6 @@
 
 ## 11.6 Open decisions / blockers
 
-- Add PostgreSQL 18 `bin` directory to Windows PATH and verify `psql --version` works without a full path.
 - Verify PostgreSQL server service is running and connect locally.
 - Create the local DevBridge database and configure a private connection string.
 - Finalize initial ER diagram and SQLAlchemy/Alembic setup.
