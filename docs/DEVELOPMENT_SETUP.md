@@ -75,7 +75,7 @@ The user has installed PostgreSQL 18. The installed command-line client was veri
 
 Verified output: `psql (PostgreSQL) 18.7`.
 
-If typing `psql` by itself in CMD or PowerShell returns “not recognized”, add this directory to the Windows PATH:
+The PostgreSQL `bin` directory has now been added to the user's Windows PATH and verified from a newly opened CMD window with `psql --version`, returning `psql (PostgreSQL) 18.7`. If this command is not recognized on another machine, add this directory to that machine's PATH:
 
 ```text
 C:\\Program Files\\PostgreSQL\\18\\bin
