@@ -35,14 +35,15 @@
 
 ## 11.4 Database progress
 
-<badge color="success">PostgreSQL client PATH verified</badge>
+<badge color="warning">PostgreSQL server reachable; authentication unresolved</badge>
 
 - User confirmed PostgreSQL 18 was installed on Windows.
 - Direct execution confirmed the installed command-line client: `psql (PostgreSQL) 18.7`.
 - The executable exists at `C:\Program Files\PostgreSQL\18\bin\psql.exe`.
 - The Windows PATH was corrected to `C:\\Program Files\\PostgreSQL\\18\\bin`.
 - In a newly opened CMD window, `psql --version` succeeded and returned `psql (PostgreSQL) 18.7`.
-- PostgreSQL server connection, service status, database creation, credentials configuration, and application integration are not yet confirmed.
+- A connection attempt using `psql -U postgres -h localhost` reached the PostgreSQL server on port 5432, but authentication failed for user `postgres` (`FATAL: password authentication failed`). This confirms the server is reachable; the correct password has not yet been established.
+- Database creation, successful authenticated connection, credentials configuration, and application integration are not yet confirmed.
 - Do not assume a working DevBridge database or schema.
 - The partner can continue UI/API work with clearly labelled mock JSON while database configuration is pending.
 
@@ -63,7 +64,7 @@
 
 ## 11.6 Open decisions / blockers
 
-- Verify PostgreSQL server service is running and connect locally.
+- Resolve the `postgres` account password, then connect locally.
 - Create the local DevBridge database and configure a private connection string.
 - Finalize initial ER diagram and SQLAlchemy/Alembic setup.
 - Decide exact auth approach and role model.
