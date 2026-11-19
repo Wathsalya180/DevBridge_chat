@@ -56,7 +56,7 @@ From the application repository root:
 ```powershell
 cd C:\DevBridge\backend
 py -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\\.venv\\Scripts\\Activate.ps1
 python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --reload
 ```
@@ -65,14 +65,33 @@ Open `http://127.0.0.1:8000/` to check the welcome endpoint and `http://127.0.0.
 
 If PowerShell blocks activation, review the execution policy for the current user rather than running unknown scripts. The project's prior setup used a Python 3.15 environment; package compatibility should be checked if installation errors occur.
 
-## 8.5 Database
+## 8.5 Database — PostgreSQL 18 on Windows
 
-PostgreSQL was not yet confirmed installed at the last recorded progress update. Once installed:
-- Keep the database password private.
-- Configure connection details in a local environment file.
-- Add only a sanitized `.env.example` to Git.
-- Never commit `.env`, database data directories or credentials.
-- Share schema changes through SQL/migration files, not copied local database folders.
+The user has installed PostgreSQL 18. The installed command-line client was verified with:
+
+```cmd
+"C:\\Program Files\\PostgreSQL\\18\\bin\\psql.exe" --version
+```
+
+Verified output: `psql (PostgreSQL) 18.7`.
+
+If typing `psql` by itself in CMD or PowerShell returns “not recognized”, add this directory to the Windows PATH:
+
+```text
+C:\\Program Files\\PostgreSQL\\18\\bin
+```
+
+Steps:
+1. Search Windows for **Edit the system environment variables** and open it.
+2. Select **Environment Variables**.
+3. Under **System variables**, select `Path`, then **Edit**.
+4. Select **New** and add the PostgreSQL `bin` directory above.
+5. Confirm all dialogs, close existing terminals, and open a new CMD or PowerShell window.
+6. Run `psql --version` to verify PATH.
+
+The PATH change only makes the command discoverable; it does not prove the database server is running or connected. Next, verify the PostgreSQL Windows service and make a local connection before creating the DevBridge database.
+
+Keep the database password private. Configure connection details in a local environment file. Add only a sanitized `.env.example` to Git. Never commit `.env`, database data directories or credentials. Share schema changes through SQL/migration files, not copied local database folders.
 
 Exact database creation commands and migration commands should be added after the team finalizes its SQLAlchemy/Alembic configuration.
 
