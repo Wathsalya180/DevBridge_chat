@@ -35,17 +35,19 @@
 
 ## 11.4 Database progress
 
-<badge color="warning">PostgreSQL server reachable; authentication unresolved</badge>
+<badge color="success">PostgreSQL installed, authenticated and database created</badge>
 
 - User confirmed PostgreSQL 18 was installed on Windows.
 - Direct execution confirmed the installed command-line client: `psql (PostgreSQL) 18.7`.
 - The executable exists at `C:\Program Files\PostgreSQL\18\bin\psql.exe`.
-- The Windows PATH was corrected to `C:\\Program Files\\PostgreSQL\\18\\bin`.
-- In a newly opened CMD window, `psql --version` succeeded and returned `psql (PostgreSQL) 18.7`.
-- A connection attempt using `psql -U postgres -h localhost` reached the PostgreSQL server on port 5432, but authentication failed for user `postgres` (`FATAL: password authentication failed`). This confirms the server is reachable; the correct password has not yet been established.
-- Database creation, successful authenticated connection, credentials configuration, and application integration are not yet confirmed.
-- Do not assume a working DevBridge database or schema.
-- The partner can continue UI/API work with clearly labelled mock JSON while database configuration is pending.
+- The Windows PATH was corrected to `C:\Program Files\PostgreSQL\18\bin`; a new CMD window successfully ran `psql --version`.
+- The initial `postgres` password was not available. The password was reset locally by temporarily changing only the IPv4 and IPv6 localhost host-authentication rules in `pg_hba.conf` from `scram-sha-256` to `trust`.
+- After the password reset, both localhost rules were restored to `scram-sha-256` and the PostgreSQL 18 Windows service was restarted. Do not leave `trust` enabled.
+- A subsequent `psql -U postgres -h localhost` login succeeded, confirming password authentication after restoration.
+- The `devbridge` database was created and appeared in the output of `\l`; its owner is `postgres`, encoding is UTF8.
+- Still to verify: connect to the new database using `\c devbridge`, then configure a private application connection string and integrate the backend.
+- No application tables/schema or SQLAlchemy/Alembic integration are confirmed yet. Do not assume these are implemented.
+- Do not commit database passwords or other secrets. Use a local environment file excluded from Git.
 
 ## 11.5 Agreed product decisions
 
@@ -64,8 +66,8 @@
 
 ## 11.6 Open decisions / blockers
 
-- Resolve the `postgres` account password, then connect locally.
-- Create the local DevBridge database and configure a private connection string.
+- Verify connection to the `devbridge` database using `\c devbridge`.
+- Configure a private backend connection string without committing credentials.
 - Finalize initial ER diagram and SQLAlchemy/Alembic setup.
 - Decide exact auth approach and role model.
 - Decide whether unverified companies may publish demo projects.
