@@ -1,0 +1,76 @@
+# 6. Database Design
+
+## 6.1 Status
+
+PostgreSQL is the planned relational database. The final schema has not yet been approved. This document describes data domains and relationships at a conceptual level; it is not a claim that these tables already exist.
+
+## 6.2 Conceptual data domains
+
+| Domain | Information likely to be stored |
+|---|---|
+| Accounts | Login identity, account status and role association |
+| Developer profiles | Profile details, skills and preferences |
+| Company profiles | Organization details and verification state |
+| Verification | Submitted evidence, reviewer, decision and timestamps |
+| Projects | Project type, brief, difficulty, requirements, deadline and owner |
+| Rubrics | Assessment criteria, descriptions and marks/weights |
+| Submissions | Developer, project, source type, reference and attempt history |
+| Submission files | Normalized file metadata and safe storage references |
+| Evaluations | Criterion scores, evidence, feedback, overall score and result |
+| Performance | Aggregated outcomes used for eligibility and ranking |
+| Exams | Exam attempts, practical tasks, marks and pass/fail outcome |
+| Subscriptions | Plan, status, start/end dates and provider references |
+| Live applications | Applicant, project, application status and company decision |
+| Live project work | Selection, progress, supervision and final company evaluation |
+| Audit events | Important administrative and security-relevant changes |
+
+These are logical areas, not a finalized entity/table list.
+
+## 6.3 Relationship concepts
+
+- One company can own multiple projects.
+- A demo project can have a rubric with multiple criteria.
+- A developer can submit multiple attempts to a project, subject to policy.
+- A submission can have an evaluation report.
+- A developer can have multiple project outcomes over time.
+- A company can publish live projects only after verification.
+- A developer's live-project application requires active Premium status.
+- A live project can receive multiple applications and have selected participants.
+
+Cardinality, deletion behavior and exact constraints must be finalized in the ER diagram and SQLAlchemy models.
+
+## 6.4 Design rules
+
+- Use primary keys and foreign keys consistently.
+- Store timestamps in a consistent timezone-aware format (UTC is recommended).
+- Preserve submission and evaluation history.
+- Use explicit status values and document allowed transitions.
+- Store file contents outside ordinary relational rows where appropriate; persist safe metadata and storage references.
+- Never store plaintext passwords or secrets.
+- Do not store payment card details; use a compliant payment provider if payments are introduced.
+- Add indexes based on actual query patterns.
+- Enforce ownership and authorization in backend logic as well as relevant database constraints.
+
+## 6.5 Migrations and collaboration
+
+SQLAlchemy models and Alembic migration files are the proposed schema workflow:
+1. Agree on a schema change with the partner.
+2. Update the relevant model(s).
+3. Generate or write an Alembic migration.
+4. Review the migration, especially destructive operations.
+5. Test upgrade (and downgrade where supported) locally.
+6. Commit models and migration together.
+7. Teammates pull the changes and run migrations against their own local database.
+
+Do not share a local database data directory through Git. Share schema changes through migrations.
+
+## 6.6 Open design decisions
+
+- Final entity and column names.
+- UUID versus integer identifiers.
+- Rubric versioning when a company edits a project.
+- Whether a submission can be resubmitted and under what limits.
+- Retention and deletion policy for uploaded source files.
+- Storage provider and access control.
+- Subscription history and webhook event model.
+- Ranking snapshots and recalculation strategy.
