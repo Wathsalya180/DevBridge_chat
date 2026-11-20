@@ -21,7 +21,7 @@
 
 ## 11.3 Backend progress
 
-<badge color="success">Basic API, database connection and session tested</badge>
+<badge color="success">Basic API, database connection and session tested; source changes pushed</badge>
 
 - Python virtual environment created under `backend/.venv` and activated for package installation.
 - Python version in the environment: 3.15.0.
@@ -32,12 +32,17 @@
 - GET `/` returns a welcome message and backend-running status.
 - The endpoint and FastAPI `/docs` were opened and tested locally.
 - SQLAlchemy 2.1.9, Psycopg 3.3.9 (including binary distribution), Alembic 1.20.1 and python-dotenv 1.2.4 were installed in the backend virtual environment.
-- The installed database-related packages and FastAPI/Uvicorn are listed in `backend/requirements.txt` (confirmed by searching the file).
+- `backend/requirements.txt` contains the pinned backend packages and their installed dependencies. The earlier committed copy was UTF-16; it was regenerated as UTF-8 and committed as a text file.
 - New configuration file `backend/app/core/database.py` reads settings from `backend/.env`, validates required settings, builds a SQLAlchemy URL with `URL.create()` (so password characters are handled safely), and creates an engine with `pool_pre_ping=True`.
-- A local `backend/.env` file was created for credentials. The root `.gitignore` was checked with `git check-ignore backend/.env`, which returned `backend/.env`; the credentials file is ignored by Git.
+- A local `backend/.env` file was created for credentials. The root `.gitignore` was checked with `git check-ignore backend/.env`, which returned `backend/.env`; the credentials file is ignored by Git and must remain uncommitted.
 - A test run from the `backend` directory imported the engine, opened a connection, executed SQL `SELECT 1`, and returned `1`. This confirms application-level PostgreSQL connectivity from Python/SQLAlchemy.
 - New file `backend/app/core/session.py` defines `SessionLocal` using SQLAlchemy `sessionmaker` and a `get_db()` generator that closes each session in a `finally` block.
 - Session test succeeded: a session was created, SQL `SELECT 1` returned `1`, and the session was closed successfully.
+- The three backend source/dependency files were committed individually and pushed to the application repository `Wathsalya180/DevBridge` on branch `main`:
+  - `6a6192b` — “Update backend dependencies” (`backend/requirements.txt`).
+  - `a383d50` — “Add PostgreSQL database connection” (`backend/app/core/database.py`).
+  - `61c2530` — “Add database session management” (`backend/app/core/session.py`).
+- The push of `61c2530` succeeded. A subsequent `git status` confirmed the local `main` branch was up to date with `origin/main` and the working tree was clean.
 - The session dependency has not yet been connected to FastAPI routes. ORM models, Alembic migrations and application API integration are not yet confirmed implemented.
 - Authentication, project APIs and AI evaluation are not yet confirmed implemented.
 
