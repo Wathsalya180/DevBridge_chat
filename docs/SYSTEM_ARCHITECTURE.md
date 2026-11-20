@@ -110,3 +110,8 @@ DevBridge uses one shared skills catalogue across developer profiles, demo proje
 ## 3.9 Shared project catalogue and categories
 
 Demo and live projects use a shared `projects` model, distinguished by project type, with type-specific workflows represented by related entities. A project can belong to multiple categories through a project-category association. Project skills reuse the shared skills catalogue. Detailed conceptual entities and pending schema decisions are recorded in `DATABASE_DESIGN.md`; these project-domain tables are not yet implemented.
+
+
+### Project publishing lifecycle
+
+Companies can save projects as drafts before publication. The shared project lifecycle is planned as DRAFT, PUBLISHED, CLOSED and ARCHIVED, with project-type-specific backend rules. Only VERIFIED companies may publish LIVE projects. The backend enforces publication eligibility; this lifecycle is not yet implemented.
