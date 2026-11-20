@@ -153,3 +153,6 @@ When updating progress:
 
 
 - **Student verified-status rule (approved 20 November 2026):** a developer is a verified student only after both university-email verification and admin approval of at least one enrollment document. If either check is incomplete, student verification remains pending. Backend logic must enforce the combined status.
+
+
+- **University-email change rule (approved 20 November 2026):** students may change their university email, but the replacement address must be verified again. Changing it resets university-email verification to pending; existing enrollment-document records and review history remain, including an already approved document. The backend must issue a fresh verification challenge for the new address.
