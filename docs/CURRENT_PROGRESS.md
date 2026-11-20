@@ -150,3 +150,6 @@ When updating progress:
 
 
 - **Company verification workflow (approved 20 November 2026):** new companies start as `PENDING`; only admins can set `VERIFIED` or `REJECTED`; rejected companies may update/resubmit verification information for another review; retain review history when that feature is designed. Only `VERIFIED` companies may publish live projects. Enforce permissions in the backend.
+
+
+- **Student verified-status rule (approved 20 November 2026):** a developer is a verified student only after both university-email verification and admin approval of at least one enrollment document. If either check is incomplete, student verification remains pending. Backend logic must enforce the combined status.
