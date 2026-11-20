@@ -21,7 +21,7 @@
 
 ## 11.3 Backend progress
 
-<badge color="success">Basic API and database connection tested</badge>
+<badge color="success">Basic API, database connection and session tested</badge>
 
 - Python virtual environment created under `backend/.venv` and activated for package installation.
 - Python version in the environment: 3.15.0.
@@ -36,12 +36,14 @@
 - New configuration file `backend/app/core/database.py` reads settings from `backend/.env`, validates required settings, builds a SQLAlchemy URL with `URL.create()` (so password characters are handled safely), and creates an engine with `pool_pre_ping=True`.
 - A local `backend/.env` file was created for credentials. The root `.gitignore` was checked with `git check-ignore backend/.env`, which returned `backend/.env`; the credentials file is ignored by Git.
 - A test run from the `backend` directory imported the engine, opened a connection, executed SQL `SELECT 1`, and returned `1`. This confirms application-level PostgreSQL connectivity from Python/SQLAlchemy.
-- Database session/dependency setup, ORM models, Alembic migrations and application API integration are not yet confirmed implemented.
+- New file `backend/app/core/session.py` defines `SessionLocal` using SQLAlchemy `sessionmaker` and a `get_db()` generator that closes each session in a `finally` block.
+- Session test succeeded: a session was created, SQL `SELECT 1` returned `1`, and the session was closed successfully.
+- The session dependency has not yet been connected to FastAPI routes. ORM models, Alembic migrations and application API integration are not yet confirmed implemented.
 - Authentication, project APIs and AI evaluation are not yet confirmed implemented.
 
 ## 11.4 Database progress
 
-<badge color="success">PostgreSQL installed, authenticated and SQLAlchemy connection verified</badge>
+<badge color="success">PostgreSQL installed, authenticated, SQLAlchemy connection and session verified</badge>
 
 - User confirmed PostgreSQL 18 was installed on Windows.
 - Direct execution confirmed the installed command-line client: `psql (PostgreSQL) 18.7`.
@@ -53,7 +55,8 @@
 - The `devbridge` database was created and appeared in the output of `\\l`; its owner is `postgres`, encoding is UTF8.
 - The user successfully connected to the database with `\\c devbridge`; psql confirmed: “You are now connected to database \"devbridge\" as user \"postgres\".” The prompt changed to `devbridge=#`.
 - Running `\\dt` reported no tables, which was expected before schema creation.
-- SQLAlchemy connectivity is now verified from Python: a connection was opened, `SELECT 1` executed successfully and returned `1`.
+- SQLAlchemy connectivity is verified from Python: a connection was opened, `SELECT 1` executed successfully and returned `1`.
+- SQLAlchemy session creation, query execution and closing are also verified.
 - No application tables/schema or Alembic migrations are confirmed yet.
 - Do not commit database passwords or other secrets. Use the local `backend/.env` file excluded from Git.
 
@@ -74,7 +77,7 @@
 
 ## 11.6 Open decisions / blockers
 
-- Configure database session/dependency management for FastAPI.
+- Connect the database session dependency to FastAPI routes and test it through an API request.
 - Finalize initial ER diagram and Alembic migration setup.
 - Decide exact auth approach and role model.
 - Decide whether unverified companies may publish demo projects.
