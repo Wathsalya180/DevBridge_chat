@@ -270,3 +270,51 @@ A user may submit a maximum of three appeals for each individual suspension deci
 
 
 **Account access while an appeal is pending (approved 20 November 2026):** The account remains suspended while the appeal is under review. Access is restored only if the appeal is accepted and an authorized administrator removes the suspension.
+
+
+## Final cross-table policy decisions (approved 20 November 2026)
+
+The following consolidated decisions are the current approved policy and supersede any earlier conflicting or unresolved notes in this document, including the earlier note suggesting multiple appeals per suspension.
+
+### Account suspension
+- An administrator may impose either a fixed-period suspension with an end timestamp or an indefinite suspension.
+- A fixed-period suspension automatically ends at its scheduled end time, unless another active restriction or a new suspension applies.
+- An indefinite suspension remains in force until an authorized administrator removes it.
+- An authorized administrator may manually remove either type of suspension.
+- Suspension preserves historical projects, applications, submissions, evaluations, commitments and performance records.
+- Suspension decisions must be audited with the affected account, reason, acting administrator and timestamps.
+- The user is notified by email. The notice explains the suspension and reason where safe and appropriate, and explains how to contact administration or appeal. Sensitive security-detection details must not be disclosed.
+
+### Suspension appeals
+- A user may submit exactly one appeal for each individual suspension decision. A new, separate suspension decision provides a new appeal opportunity.
+- The account remains suspended while the appeal is reviewed.
+- Target appeal review period: 7 days.
+- Where reasonably possible, an administrator other than the original decision-maker reviews the appeal.
+- The reviewer records the decision and reason. The user is emailed the outcome.
+- If the appeal is accepted, an authorized administrator removes the suspension; otherwise it remains in force.
+- The system must enforce one appeal per suspension decision and retain the appeal, reviewer, decision and timestamps for audit.
+
+### Account deletion and reactivation
+- Users choose either (1) deactivation with historical activity retained, or (2) deactivation followed by deletion of personal details/activity that can safely be deleted and anonymization/de-identification of associations needed to preserve shared records.
+- The deletion request has a 30-day grace period. The user may cancel during this period.
+- After the grace period, delete data that can safely be deleted and anonymize/de-identify data that must remain to preserve shared records. Retain only information necessary for legitimate security, audit, financial, dispute-resolution or legal obligations, for justified periods. This policy requires an appropriate legal/privacy review before production implementation.
+- A user may request reactivation before permanent deletion/anonymization has completed. Restore the same account after identity/security checks.
+- Once personal information and account history have been permanently deleted or irreversibly anonymized, recovery cannot be promised; the person must register again if they wish to use the platform.
+
+### Email verification
+- Verification tokens expire after 15 minutes.
+- Resending creates a new challenge and invalidates the previous challenge for the same user and verification purpose.
+- Permit only one active token per user and verification purpose.
+- Tokens are single-use; store only a secure token hash and enforce expiry and consumption on the backend.
+- Apply resend rate limits to prevent abuse.
+- Primary login-email verification and university-email verification remain separate purposes.
+
+### Database consistency and integrity
+- Enforce required fields, foreign keys and valid role/status/verification values.
+- Preserve the agreed case-insensitive uniqueness of `users.email` and case-sensitive uniqueness of `developer_profiles.username`.
+- Keep profile creation and user registration atomic.
+- Use database transactions for related multi-record operations.
+- Store timestamps as timezone-aware PostgreSQL `TIMESTAMPTZ`; use a consistent UTC convention in the backend.
+- Enforce ownership and authorization in backend logic as well as appropriate database constraints.
+- These are policy decisions; implementation details and exact constraints/indexes are to be finalized during the schema review.
+
