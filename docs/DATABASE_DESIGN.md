@@ -249,3 +249,8 @@ A user may request reactivation of a deactivated account, provided the account h
 #### Administrator account suspension and reinstatement (approved 20 November 2026)
 
 Administrators may suspend accounts that violate DevBridge's rules or require security review. A suspended user must not be able to log in or use platform features while the suspension is active. Suspension must not delete or alter the user's historical projects, applications, submissions, evaluations, commitments or performance records. An authorized administrator may remove the suspension after review, restoring access subject to any other account restrictions. The backend must enforce suspension consistently across authentication and protected API operations and record the reason, acting administrator and timestamps in an audit trail. Exact suspension reasons, appeal process, notification policy and whether suspensions may be time-limited remain TBD.
+
+
+#### Suspension notification and appeal information (approved 20 November 2026)
+
+When an account is suspended, the platform should notify the user by email. The notice should explain that the account has been suspended, provide the reason to the extent that it can safely and appropriately be disclosed, and explain how the user can contact the administration or submit an appeal. The notification should avoid exposing sensitive security-detection details that could undermine platform safety. The suspension decision, reason, acting administrator and timestamps must remain in the audit trail. Exact appeal workflow, response deadlines and notification templates remain TBD.
