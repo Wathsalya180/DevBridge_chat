@@ -26,6 +26,14 @@ PostgreSQL is the planned relational database. The final schema has not yet been
 
 These are logical areas, not a finalized entity/table list.
 
+### Identifier strategy
+
+- Use UUIDs as the primary-key type for application entities.
+- PostgreSQL should store them using its native `UUID` type.
+- Generate new identifiers in the backend (Python UUID version 4 is the intended default).
+- Foreign-key columns referencing these entities must also use UUID.
+- Do not use sequential integer IDs for these application records. This is a schema decision; it does not mean UUIDs replace authorization checks or make exposed records automatically private.
+
 ### Developer account types
 
 - The platform-level account role is `DEVELOPER`, `COMPANY` or `ADMIN`.
@@ -70,7 +78,7 @@ Cardinality, deletion behavior and exact constraints must be finalized in the ER
 
 ## 6.4 Design rules
 
-- Use primary keys and foreign keys consistently.
+- Use primary keys and foreign keys consistently; application entity identifiers use UUID as described above.
 - Store timestamps in a consistent timezone-aware format (UTC is recommended).
 - Preserve submission and evaluation history.
 - Use explicit status values and document allowed transitions.
@@ -96,7 +104,6 @@ Do not share a local database data directory through Git. Share schema changes t
 ## 6.6 Open design decisions
 
 - Final entity and column names.
-- UUID versus integer identifiers.
 - Rubric versioning when a company edits a project.
 - Whether a submission can be resubmitted and under what limits.
 - Retention and deletion policy for uploaded source files.
