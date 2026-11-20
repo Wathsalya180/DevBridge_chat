@@ -87,6 +87,7 @@
 - Team division: module/vertical-feature ownership, not a permanent frontend/backend split.
 - Developer account classification: the platform role is `DEVELOPER`, with a separate developer type of `STUDENT` or `PROFESSIONAL`. A developer may change type later (for example, after graduating and entering professional work) without creating a new account or losing submissions, evaluations, performance/ranking history or Premium eligibility. Exact change-validation requirements remain TBD.
 - **Account role policy (agreed 20 November 2026):** each account has exactly one platform-level role; one account cannot simultaneously be both a Developer and a Company. A public user chooses either `DEVELOPER` or `COMPANY` during registration. `ADMIN` is a valid platform role, but administrator accounts are provisioned separately through a secure administrator-controlled process. Public registration must reject attempts to submit `ADMIN` as the requested role.
+- **Student verification requirement (agreed 20 November 2026):** Student developers must verify control of a university email address and submit proof of current university enrollment (for example, a student ID or official enrollment letter). Email verification and proof review are separate checks. Proof review status/history and administrator reviewer details should be recorded; files themselves should live in controlled storage, with metadata and a protected reference in PostgreSQL. Access while verification is pending, accepted formats and retention rules remain TBD.
 
 ## 11.6 Open decisions / blockers
 
