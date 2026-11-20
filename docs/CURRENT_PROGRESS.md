@@ -86,7 +86,7 @@
 - Performance/ranking factors discussed: quality, difficulty, success rate, consistency, deadlines and company evaluation. Exact weights are undecided.
 - Team division: module/vertical-feature ownership, not a permanent frontend/backend split.
 - Developer account classification: the platform role is `DEVELOPER`, with a separate developer type of `STUDENT` or `PROFESSIONAL`. A developer may change type later (for example, after graduating and entering professional work) without creating a new account or losing submissions, evaluations, performance/ranking history or Premium eligibility. Exact change-validation requirements remain TBD.
-- **Public registration policy (agreed 20 November 2026):** public users may register only as `DEVELOPER` or `COMPANY`. `ADMIN` is a valid platform role, but administrator accounts are provisioned separately through a secure administrator-controlled process. Public registration must reject attempts to submit `ADMIN` as the requested role.
+- **Account role policy (agreed 20 November 2026):** each account has exactly one platform-level role; one account cannot simultaneously be both a Developer and a Company. A public user chooses either `DEVELOPER` or `COMPANY` during registration. `ADMIN` is a valid platform role, but administrator accounts are provisioned separately through a secure administrator-controlled process. Public registration must reject attempts to submit `ADMIN` as the requested role.
 
 ## 11.6 Open decisions / blockers
 
