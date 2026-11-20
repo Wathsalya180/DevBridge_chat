@@ -21,7 +21,7 @@
 
 ## 11.3 Backend progress
 
-<badge color="success">Basic API, database connection and session tested; source changes pushed</badge>
+<badge color="success">Basic API, database connection, session dependency and database health endpoint tested; source changes pushed</badge>
 
 - Python virtual environment created under `backend/.venv` and activated for package installation.
 - Python version in the environment: 3.15.0.
@@ -29,8 +29,11 @@
 - The optional `uvicorn[standard]` installation initially encountered a PyYAML build issue under the then-used Python 3.15 environment; installing `fastapi` and `uvicorn` without the extras succeeded.
 - FastAPI application entry point: `backend/app/main.py`.
 - General router: `backend/app/routes/general.py`.
-- GET `/` returns a welcome message and backend-running status.
-- The endpoint and FastAPI `/docs` were opened and tested locally.
+- GET `/` returns a welcome message and backend-running status; it was tested successfully through the running local API.
+- GET `/health/database` was added to the general router. It receives a SQLAlchemy session through `Depends(get_db)`, executes `SELECT 1`, and returns a healthy/connected response when the query succeeds. Database failures return HTTP 503 without exposing internal exception details.
+- The local Uvicorn server started successfully with `python -m uvicorn app.main:app --reload`; application startup completed without errors.
+- The database health endpoint was tested in a browser and returned `{"status":"healthy","database":"connected","message":"PostgreSQL connection successful"}`.
+- The original GET `/` endpoint was retested after adding the health endpoint and continued to return the expected welcome response.
 - SQLAlchemy 2.1.9, Psycopg 3.3.9 (including binary distribution), Alembic 1.20.1 and python-dotenv 1.2.4 were installed in the backend virtual environment.
 - `backend/requirements.txt` contains the pinned backend packages and their installed dependencies. The earlier committed copy was UTF-16; it was regenerated as UTF-8 and committed as a text file.
 - New configuration file `backend/app/core/database.py` reads settings from `backend/.env`, validates required settings, builds a SQLAlchemy URL with `URL.create()` (so password characters are handled safely), and creates an engine with `pool_pre_ping=True`.
@@ -38,17 +41,19 @@
 - A test run from the `backend` directory imported the engine, opened a connection, executed SQL `SELECT 1`, and returned `1`. This confirms application-level PostgreSQL connectivity from Python/SQLAlchemy.
 - New file `backend/app/core/session.py` defines `SessionLocal` using SQLAlchemy `sessionmaker` and a `get_db()` generator that closes each session in a `finally` block.
 - Session test succeeded: a session was created, SQL `SELECT 1` returned `1`, and the session was closed successfully.
-- The three backend source/dependency files were committed individually and pushed to the application repository `Wathsalya180/DevBridge` on branch `main`:
+- The session dependency is now connected to the FastAPI database health endpoint and was tested successfully through an HTTP request.
+- Backend source/dependency changes were committed individually and pushed to the application repository `Wathsalya180/DevBridge` on branch `main`:
   - `6a6192b` — “Update backend dependencies” (`backend/requirements.txt`).
   - `a383d50` — “Add PostgreSQL database connection” (`backend/app/core/database.py`).
   - `61c2530` — “Add database session management” (`backend/app/core/session.py`).
-- The push of `61c2530` succeeded. A subsequent `git status` confirmed the local `main` branch was up to date with `origin/main` and the working tree was clean.
-- The session dependency has not yet been connected to FastAPI routes. ORM models, Alembic migrations and application API integration are not yet confirmed implemented.
+  - `2fc9ae3` — “Add database health check endpoint” (`backend/app/routes/general.py`).
+- The push of `2fc9ae3` succeeded: `61c2530..2fc9ae3 main -> main`.
+- ORM models, Alembic migrations and application feature APIs are not yet confirmed implemented.
 - Authentication, project APIs and AI evaluation are not yet confirmed implemented.
 
 ## 11.4 Database progress
 
-<badge color="success">PostgreSQL installed, authenticated, SQLAlchemy connection and session verified</badge>
+<badge color="success">PostgreSQL installed, authenticated, SQLAlchemy connection, session and API health check verified</badge>
 
 - User confirmed PostgreSQL 18 was installed on Windows.
 - Direct execution confirmed the installed command-line client: `psql (PostgreSQL) 18.7`.
@@ -62,6 +67,7 @@
 - Running `\\dt` reported no tables, which was expected before schema creation.
 - SQLAlchemy connectivity is verified from Python: a connection was opened, `SELECT 1` executed successfully and returned `1`.
 - SQLAlchemy session creation, query execution and closing are also verified.
+- The FastAPI `/health/database` endpoint successfully used the session dependency to query PostgreSQL and returned a healthy response over HTTP.
 - No application tables/schema or Alembic migrations are confirmed yet.
 - Do not commit database passwords or other secrets. Use the local `backend/.env` file excluded from Git.
 
@@ -82,7 +88,6 @@
 
 ## 11.6 Open decisions / blockers
 
-- Connect the database session dependency to FastAPI routes and test it through an API request.
 - Finalize initial ER diagram and Alembic migration setup.
 - Decide exact auth approach and role model.
 - Decide whether unverified companies may publish demo projects.
