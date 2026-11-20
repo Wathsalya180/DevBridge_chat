@@ -411,4 +411,6 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - Conceptual shared lifecycle: `DRAFT` → `PUBLISHED` → `CLOSED` → `ARCHIVED`.
 - Drafts are not publicly discoverable; closed projects accept no new submissions/applications; archived projects remain for history/reference.
 - LIVE project publication is restricted to VERIFIED companies, enforced by the backend.
-- Exact transition/reopening/deadline rules remain open. This is design only; no project status model, table or migration has been created.
+- The user approved automatic transition from `PUBLISHED` to `CLOSED` when the project deadline passes; the company may also close a published project manually before the deadline.
+- The backend must reject new submissions/applications after closure. Scheduling mechanism, timezone handling, deadline extensions and reopening behavior remain open.
+- This is design only; no project status model, table, scheduled job or migration has been created.
