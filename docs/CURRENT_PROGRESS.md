@@ -272,3 +272,20 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - Actual document bytes must be stored in protected external file/object storage; `file_url` is a protected storage reference, not the document contents.
 - This confirms the ORM model and metadata registration only. No Alembic revision has been generated or applied, and no application tables have yet been created in PostgreSQL.
 - Next: implement and verify the final approved initial model, `EmailVerification`, then perform a consolidated schema review before generating and reviewing the first Alembic migration.
+
+## 11.13 Fifth SQLAlchemy model implemented and verified (20 November 2026)
+
+<badge color="success">EmailVerification ORM model registered, metadata and foreign key checks passed; source pushed</badge>
+
+- Created `backend/app/models/email_verification.py` with the `EmailVerification` model mapped to `email_verifications`.
+- Implemented the approved UUID v4 primary key, required foreign key to `users.id`, email address being verified, verification purpose (`PRIMARY_EMAIL` or `UNIVERSITY_EMAIL`), token hash, expiry timestamp, nullable verification and invalidation timestamps, and creation timestamp.
+- Added `ck_email_verifications_type` to restrict verification purposes to `PRIMARY_EMAIL` and `UNIVERSITY_EMAIL`.
+- Added unique partial index `uq_email_verifications_active_user_purpose` on `(user_id, verification_type)`, applying while `verified_at IS NULL` and `invalidated_at IS NULL`. This enforces at most one unverified, non-invalidated challenge for each user and purpose.
+- Updated `backend/app/models/__init__.py` to import `EmailVerification` alongside the other four initial models.
+- Verified Python syntax using `python -m py_compile .\\app\\models\\email_verification.py`.
+- Verified metadata registration: SQLAlchemy discovered all five initial tables (`users`, `developer_profiles`, `company_profiles`, `student_verifications`, `email_verifications`). The email-verification type check constraint and unique partial index were present.
+- Verified the email-verification foreign key target as `users.id`.
+- Source commit and push verified: `e1cda91` — “Add EmailVerification SQLAlchemy model”. The application repository's GitHub `main` branch was checked; both `email_verification.py` and the updated `models/__init__.py` are present.
+- Backend implementation must invalidate an expired challenge before issuing a replacement for the same user and purpose, because the partial index predicate checks the verification and invalidation timestamps, not `expires_at`. Token expiry, single-use consumption, 15-minute lifetime and resend rate limiting remain backend responsibilities.
+- This completes implementation and registration of the five initial ORM models. It does not mean a migration revision has been generated/applied or that application tables have been created in PostgreSQL.
+- Next: perform a consolidated review of all five models, relationships, constraints, indexes and approved cross-table rules. Only after resolving review findings should the first Alembic migration be generated and reviewed.
