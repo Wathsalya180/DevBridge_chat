@@ -200,3 +200,12 @@ As of 20 November 2026, the user has approved the proposed designs for all five 
 #### Student verification eligibility rule (approved 20 November 2026)
 
 Only developer accounts whose current `developer_type` is `STUDENT` may submit new student-enrollment verification documents. If a developer later changes their type to `PROFESSIONAL`, existing student-verification records and review history are retained, but new student-enrollment submissions are not accepted while the account is classified as PROFESSIONAL. This eligibility rule must be enforced by the backend; the database schema may add supporting constraints where appropriate.
+
+
+#### Company verification workflow (approved 20 November 2026)
+
+- Every newly registered company starts with `verification_status = PENDING`.
+- Only an admin may change the status to `VERIFIED` or `REJECTED`.
+- A rejected company may update/resubmit its verification information for another admin review; the review history should be retained when the verification-review feature is designed.
+- Only companies with `verification_status = VERIFIED` may publish live projects.
+- Backend authorization must enforce these rules; hiding UI actions is not sufficient.
