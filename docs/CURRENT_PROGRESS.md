@@ -97,6 +97,8 @@
 
 - During the developer_profiles review, the user requested Instagram profile support. The proposed profile links/image fields (GitHub, LinkedIn, portfolio website, Instagram and profile image) are all optional, so students without a portfolio are not blocked. The complete developer_profiles table design remains under review; no model/table is implemented.
 
+- **developer_profiles table design (approved 20 November 2026):** one-to-one with users, using user_id as UUID primary key and foreign key to users.id. Approved proposed columns: full_name (VARCHAR(150)), username (VARCHAR(50), unique), developer_type (VARCHAR(20): STUDENT or PROFESSIONAL), university_email (VARCHAR(255), optional while verification is pending and not used as login email), bio (TEXT), profile_image_url (TEXT, optional), github_url (VARCHAR(255), optional), linkedin_url (VARCHAR(255), optional), portfolio_url (VARCHAR(255), optional), instagram_url (VARCHAR(255), optional), created_at and updated_at (TIMESTAMPTZ). All social/profile links and profile image are optional, so students without a portfolio are not blocked. Exact defaults, constraints and indexes remain to be finalized. Design approval does not mean the model/table has been implemented.
+
 
 ## 11.6 Open decisions / blockers
 
