@@ -177,3 +177,6 @@ When updating progress:
 
 
 - **Suspension appeals (approved 20 November 2026):** suspended users may appeal and explain why they believe the suspension was incorrect. An administrator reviews the appeal and decides whether to uphold or remove the suspension. Where reasonably possible, a different administrator should review it for impartiality. Record the appeal, reviewer, decision, reason and timestamps for audit. Submission limits, review deadlines, notifications and escalation remain TBD.
+
+
+- **Appeal attempt limit (approved 20 November 2026):** a user may submit up to three appeals for each individual suspension decision. A separate new suspension decision gives the user a fresh allowance of up to three appeals. Appeal counts must be tracked per suspension decision. Treatment of withdrawn, duplicate or incomplete appeals remains TBD.
