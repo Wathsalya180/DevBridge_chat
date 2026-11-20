@@ -301,3 +301,24 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - The user confirmed that the change was committed and pushed to the application repository. The commit hash and remote push output were not supplied in this conversation.
 - No Alembic revision has been generated or applied, and no application tables have been created in PostgreSQL.
 - Next: continue the consolidated review of all five initial ORM models, relationships, constraints, indexes and cross-table rules before generating the first migration.
+
+## 11.15 Consolidated five-model schema review completed (20 November 2026)
+
+<badge color="success">All five ORM models compile; metadata, constraints, indexes and foreign keys inspected; final review change pushed</badge>
+
+- Reviewed the five initial ORM models together: `User`, `DeveloperProfile`, `CompanyProfile`, `StudentVerification` and `EmailVerification`. The existing designs for the first three models and EmailVerification were retained; no further changes were required in those files during this review.
+- Updated `backend/app/models/student_verification.py` to retain the document-type, status and nonnegative file-size checks and add `ck_student_verifications_review_consistency`.
+- The review-consistency constraint enforces:
+  - `PENDING`: reviewer, review timestamp and rejection reason must all be NULL.
+  - `APPROVED`: reviewer and review timestamp must be present; rejection reason must be NULL.
+  - `REJECTED`: reviewer and review timestamp must be present; rejection reason must be non-NULL and non-empty after trimming whitespace.
+- Compiled all five model files together using `python -m py_compile`; the command completed without errors.
+- Inspected SQLAlchemy metadata for all five tables. Confirmed five tables are registered, expected columns and nullability are present, named check/unique constraints and indexes are registered, and foreign keys target the intended parent columns.
+- Inspected the actual student review-consistency SQL expression and the PostgreSQL partial unique-index condition for email challenges. The latter remains unique on `(user_id, verification_type)` while `verified_at IS NULL AND invalidated_at IS NULL`.
+- Confirmed model-level timezone-aware declarations use `DateTime(timezone=True)`, which maps to PostgreSQL `TIMESTAMP WITH TIME ZONE`.
+- Final source change committed as `0c71c09` — “Add student verification review consistency constraint”. The user confirmed that the commit was pushed to `main`.
+- Backend responsibilities remain: ensure student-verification reviewers are admins; ensure the developer account/profile role pairing; ensure verification email values correspond to the current primary/university email; invalidate expired email challenges before issuing replacements; enforce token expiry, single-use behavior and resend rate limits; and perform related registration/profile writes atomically.
+- The review-consistency database check does not itself authorize reviewers or enforce that the reviewer has the ADMIN role.
+- This completes the consolidated review of the five initial ORM models. No Alembic revision has been generated or applied, and no application tables have been created in PostgreSQL.
+- Next: generate the first Alembic revision, inspect its generated operations and SQL (including the functional and partial unique indexes, check constraints, UUID columns and foreign-key dependency order), and only then decide whether to apply it to the local development database.
+
