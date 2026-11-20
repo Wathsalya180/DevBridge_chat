@@ -385,3 +385,19 @@ This is a many-to-many relationship: each project can have multiple categories, 
 - `project_skill_requirements`: previously approved shared skill-catalogue association, distinguishing required and preferred skills.
 
 The project-category decision is approved. The complete column-level schema, category governance, project statuses, publication rules and type-specific fields remain to be reviewed. These are conceptual designs only; no project tables or migrations have been created.
+
+
+## 6.5 Project draft and publication lifecycle (DRAFT approved, 20 November 2026)
+
+Companies may save a project as a draft before publishing it. The conceptual project lifecycle is:
+
+`DRAFT` → `PUBLISHED` → `CLOSED` → `ARCHIVED`
+
+- `DRAFT`: the company is preparing the project; it is not publicly discoverable.
+- `PUBLISHED`: the project is available for the relevant developer workflow.
+- `CLOSED`: no new submissions or applications are accepted.
+- `ARCHIVED`: retained for historical/reference purposes and not available for new activity.
+
+The same high-level lifecycle is intended for both DEMO and LIVE projects, while backend business rules determine the actions allowed for each project type. In particular, a LIVE project may be published only by a VERIFIED company. The backend must enforce this restriction; frontend visibility is not sufficient.
+
+This is an approved conceptual lifecycle, not an implemented status enum or database constraint. Exact transition rules, reopening behavior, deadline behavior, and whether additional statuses are needed remain to be designed.
