@@ -84,6 +84,27 @@ The first database milestone will contain these five core tables:
 
 These five tables are the agreed first implementation scope, not yet implemented. Detailed columns, constraints, indexes, status values and exact relationships must be designed before creating the SQLAlchemy models and first Alembic migration. Additional feature tables (projects, rubrics, submissions, evaluations, subscriptions, live applications and others) will be introduced in later milestones as their modules are designed.
 
+
+
+### Detailed initial schema decisions
+
+#### users table (design approved)
+
+The first table's proposed columns and rules have been reviewed and approved:
+
+| Column | PostgreSQL type | Rule / purpose |
+|---|---|---|
+| id | UUID | Primary key; unique account identifier |
+| email | VARCHAR(255) | Required, unique personal primary login email |
+| password_hash | VARCHAR(255) | Required password hash; never store plaintext passwords |
+| role | VARCHAR(20) | Required platform role: DEVELOPER, COMPANY or ADMIN |
+| account_status | VARCHAR(20) | Required account state; proposed values include ACTIVE, SUSPENDED and DEACTIVATED |
+| email_verified_at | TIMESTAMPTZ | Nullable timestamp for verification of the primary login email |
+| created_at | TIMESTAMPTZ | Required account creation timestamp |
+| updated_at | TIMESTAMPTZ | Required last-update timestamp |
+
+The email column stores the personal login email, not the university email. The detailed allowed status values, defaults, check constraints and index strategy will be finalized during implementation. This is an approved design, not an implemented table.
+
 ## 6.3 Relationship concepts
 
 - One company can own multiple projects.
