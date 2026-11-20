@@ -171,3 +171,6 @@ When updating progress:
 
 
 - **Administrator account suspension (approved 20 November 2026):** admins may suspend accounts that violate platform rules or require security review. Suspended users cannot log in or use platform features. Suspension preserves historical projects, applications, submissions, evaluations, commitments and performance records unchanged. An authorized admin may remove the suspension after review. Enforce this in authentication and protected backend APIs, and record the reason, acting admin and timestamps in an audit trail. Exact suspension reasons, appeals, notifications and time limits remain TBD.
+
+
+- **Suspension notification and appeal information (approved 20 November 2026):** notify suspended users by email. The notice should state that the account is suspended, explain the reason where safe and appropriate, and provide instructions for contacting administration or submitting an appeal. Do not disclose sensitive security-detection details that could undermine platform safety. Keep the suspension decision, reason, acting admin and timestamps in the audit trail. Exact appeal workflow, response deadlines and email templates remain TBD.
