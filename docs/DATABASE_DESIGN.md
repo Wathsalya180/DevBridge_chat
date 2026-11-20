@@ -384,7 +384,7 @@ This is a many-to-many relationship: each project can have multiple categories, 
 - `project_attachments`: metadata and protected storage references for supporting documents/files.
 - `project_skill_requirements`: previously approved shared skill-catalogue association, distinguishing required and preferred skills.
 
-The project-category decision is approved. The complete column-level schema, category governance, project statuses, publication rules and type-specific fields remain to be reviewed. These are conceptual designs only; no project tables or migrations have been created.
+The project-category decision is approved. The complete column-level schema, category governance and type-specific fields remain to be reviewed. The shared project lifecycle is defined in Section 6.5; its detailed transition rules, reopening behavior and deadline behavior remain open. These are conceptual designs only; no project tables or migrations have been created.
 
 
 ## 6.5 Project draft and publication lifecycle (DRAFT approved, 20 November 2026)
