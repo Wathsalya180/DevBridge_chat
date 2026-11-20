@@ -95,6 +95,8 @@
 - **Initial database table scope (agreed 20 November 2026):** start with five core tables: `users`, `developer_profiles`, `company_profiles`, `student_verifications` and `email_verifications`. These are design scope only; no ORM models or tables have been implemented yet. Detailed columns and relationships remain to be finalized. Feature tables such as projects, submissions, evaluations, subscriptions and live applications will be designed in later milestones.
 - users table design (approved 20 November 2026): columns are id (UUID primary key), email (required unique VARCHAR(255) personal login email), password_hash (required VARCHAR(255)), role (required VARCHAR(20): DEVELOPER, COMPANY or ADMIN), account_status (required VARCHAR(20), proposed states ACTIVE, SUSPENDED, DEACTIVATED), email_verified_at (nullable TIMESTAMPTZ), created_at and updated_at (TIMESTAMPTZ). The university email is not stored in this table. Exact defaults, constraints and indexes remain to be finalized. This table design is approved but not implemented.
 
+- During the developer_profiles review, the user requested Instagram profile support. The proposed profile links/image fields (GitHub, LinkedIn, portfolio website, Instagram and profile image) are all optional, so students without a portfolio are not blocked. The complete developer_profiles table design remains under review; no model/table is implemented.
+
 
 ## 11.6 Open decisions / blockers
 
