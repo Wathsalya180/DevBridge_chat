@@ -342,3 +342,20 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - The local database now has the initial schema. This is a development-database milestone; it does not mean authentication, registration workflows, verification workflows or other application APIs have been implemented.
 - Keep `backend/.env` and all database credentials out of Git. Future schema changes must be made through new Alembic revisions rather than editing an already-applied migration.
 - Next: verify the pushed migration in the application repository, then proceed to the next backend implementation milestone using the approved schema.
+
+
+## 11.17 Authentication dependency setup and security-library tests (20 November 2026)
+
+<badge color="success">Password hashing and JWT library smoke tests passed; dependency commit pushed per user confirmation</badge>
+
+- Installed and verified the backend authentication dependencies in the active virtual environment:
+  - `pwdlib==0.4.2`
+  - `argon2-cffi==25.1.0`
+  - `PyJWT==2.15.1`
+- Added these pinned dependencies to `backend/requirements.txt`.
+- Tested password hashing and verification with `pwdlib.PasswordHash.recommended()`. The correct test password verified successfully and a different password was rejected. The test password was temporary and is not an account credential.
+- Tested JWT creation and decoding with PyJWT using HS256 and a temporary test-only secret. Token creation and decoding succeeded. Production must use a strong secret held in the backend environment configuration; never commit it or expose it to the frontend.
+- The user confirmed the dependency change was pushed to the application repository. The commit hash and remote push output were not supplied.
+- These were library smoke tests only. No registration endpoint, login endpoint, token-protected route, email delivery or production secret configuration has been implemented yet.
+- Agreed registration baseline: public roles are `DEVELOPER` and `COMPANY`; public registration must not allow `ADMIN`. Developer accounts select `STUDENT` or `PROFESSIONAL`. Company profiles start with `PENDING` verification. User and matching profile records must be created atomically in one database transaction. Passwords are stored only as secure hashes. Primary-email verification is a separate workflow after registration.
+- Next: design and implement the registration request schemas and service in small, testable steps, then add the registration API route and tests.
