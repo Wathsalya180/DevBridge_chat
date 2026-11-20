@@ -164,3 +164,8 @@ Do not share a local database data directory through Git. Share schema changes t
 - Storage provider and access control.
 - Subscription history and webhook event model.
 - Ranking snapshots and recalculation strategy.
+
+
+#### company_profiles table (design approved)
+
+The company profile design has been approved as a one-to-one profile linked to a company-role user through user_id (UUID primary key and foreign key to users.id). Approved columns: company_name (VARCHAR(200)), registration_number (VARCHAR(100), optional where not applicable), company_email (VARCHAR(255), public contact email separate from users.email), website_url (VARCHAR(255), optional), description (TEXT, optional), logo_url (TEXT, optional), industry (VARCHAR(100)), verification_status (VARCHAR(20): PENDING, VERIFIED or REJECTED), created_at and updated_at (TIMESTAMPTZ). A company may create its profile while verification is pending; only verified companies may publish live projects under the agreed product rules. Exact defaults, constraints, indexes and implementation details remain to be finalized. This is an approved design, not an implemented table.
