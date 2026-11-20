@@ -48,7 +48,7 @@
   - `61c2530` — “Add database session management” (`backend/app/core/session.py`).
   - `2fc9ae3` — “Add database health check endpoint” (`backend/app/routes/general.py`).
 - The push of `2fc9ae3` succeeded: `61c2530..2fc9ae3 main -> main`.
-- ORM models, Alembic migrations and application feature APIs are not yet confirmed implemented.
+- No ORM entity models or application feature APIs have been implemented yet. Alembic's migration environment has now been initialized and configured; see section 11.8.
 - Authentication, project APIs and AI evaluation are not yet confirmed implemented.
 
 ## 11.4 Database progress
@@ -68,7 +68,7 @@
 - SQLAlchemy connectivity is verified from Python: a connection was opened, `SELECT 1` executed successfully and returned `1`.
 - SQLAlchemy session creation, query execution and closing are also verified.
 - The FastAPI `/health/database` endpoint successfully used the session dependency to query PostgreSQL and returned a healthy response over HTTP.
-- No application tables/schema or Alembic migrations are confirmed yet.
+- No application tables or schema migrations have been generated/applied yet. Alembic initialization and PostgreSQL connectivity are verified; see section 11.8.
 - Do not commit database passwords or other secrets. Use the local `backend/.env` file excluded from Git.
 
 ## 11.5 Agreed product decisions
@@ -88,7 +88,7 @@
 
 ## 11.6 Open decisions / blockers
 
-- Finalize initial ER diagram and Alembic migration setup.
+- Finalize the initial database schema/ER diagram and identify the first model module before generating the first Alembic migration.
 - Decide exact auth approach and role model.
 - Decide whether unverified companies may publish demo projects.
 - Define rubric versioning and submission retry rules.
@@ -107,3 +107,19 @@ When updating progress:
 - Move completed checklist items only when verified.
 - Preserve old decisions in Git history; explain changes in commit messages.
 - Keep uncertain items marked TBD.
+
+
+## 11.8 Alembic migration setup
+
+<badge color="success">Alembic initialized, connected to PostgreSQL and metadata loading verified; no migrations generated yet</badge>
+
+- Alembic 1.20.1 is installed in the backend virtual environment.
+- Initialized Alembic from the `backend` directory with `python -m alembic init migrations`. This created `backend/alembic.ini`, `backend/migrations/env.py`, `backend/migrations/README`, `backend/migrations/script.py.mako` and the `backend/migrations/versions/` directory.
+- Added `backend/app/db_base.py` with a shared SQLAlchemy `DeclarativeBase` class named `Base`.
+- Updated `backend/migrations/env.py` to reuse the existing `app.core.database.engine`, set `target_metadata = Base.metadata`, import `app.models` so model declarations can be registered, and enable `compare_type=True`.
+- Verified from the backend virtual environment that `python -m alembic current` connects successfully using PostgreSQL's Alembic implementation. No current revision was reported, as no migration has been applied.
+- Verified that importing `Base` succeeds and `Base.metadata.tables` is currently empty. This is expected because no ORM model classes have been defined yet.
+- The Alembic setup and shared Base were pushed to the application repository on `main` in commit `8bf9ab8`. The push output confirmed `2fc9ae3..8bf9ab8 main -> main`.
+- The files committed for this milestone were `backend/alembic.ini`, `backend/app/db_base.py`, and the generated `backend/migrations/` files. The local `backend/.env` remains excluded and must never be committed.
+- No migration revision has been generated and no application tables have been created. Do not create an empty migration; first agree on the initial schema and implement the corresponding ORM models.
+- Next database step: finalize the first model scope and relationships, add model classes inheriting from `Base`, import them through `app.models`, verify metadata discovery, then generate and review the first migration before applying it to the local development database.
