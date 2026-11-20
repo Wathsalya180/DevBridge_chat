@@ -186,3 +186,17 @@ When updating progress:
 
 
 - **Access while an appeal is pending (approved 20 November 2026):** the account stays suspended throughout appeal review. Access is restored only if the appeal is accepted and an authorized administrator removes the suspension.
+
+
+## Final cross-table policy decisions approved (20 November 2026)
+
+The following consolidated decisions are the current approved policy and supersede any earlier conflicting notes in this progress document, including the older note suggesting up to three appeals per suspension.
+
+- **Suspension:** admins may choose a fixed-period suspension (with an end timestamp and automatic expiry) or an indefinite suspension (until an authorized admin removes it). Admins may manually remove either type. Suspension preserves historical activity and must be audited with reason, acting admin and timestamps. Notify the user by email, explaining the reason where safe and appropriate and how to contact administration/appeal, without exposing sensitive security-detection details.
+- **Appeals:** exactly one appeal is allowed per individual suspension decision; a separate new suspension creates a new appeal opportunity. The account remains suspended during review. Target review period is 7 days. Where reasonably possible, a different admin reviews the appeal. Record the reviewer, decision, reason and timestamps, and email the outcome. If accepted, an authorized admin removes the suspension.
+- **Deletion:** users choose deactivation with history retained, or deactivation followed by deletion of safely deletable personal data and anonymization/de-identification where shared records need to remain intact. A 30-day grace period allows cancellation. After it, carry out the approved deletion/anonymization and retain only information necessary for legitimate security, audit, financial, dispute-resolution or legal obligations for justified periods. Legal/privacy review is required before production implementation.
+- **Reactivation:** users may request reactivation before permanent deletion/anonymization completes, subject to identity/security checks. If data has been permanently deleted or irreversibly anonymized, recovery cannot be promised and the user must register again.
+- **Email verification:** tokens expire after 15 minutes; resend invalidates the prior challenge for the same user and purpose; only one active token per user/purpose; tokens are single-use and only secure hashes are stored; resend rate limits apply. Primary and university email verification remain separate.
+- **Database consistency:** enforce required fields, foreign keys, valid roles/statuses/verification values, case-insensitive uniqueness for `users.email`, case-sensitive uniqueness for `developer_profiles.username`, atomic user/profile registration, transactions for related writes, timezone-aware `TIMESTAMPTZ` values with a consistent UTC convention, and backend authorization plus appropriate database constraints.
+
+These policies are design approvals. They do not mean the five ORM models, migration or tables have been implemented. The consolidated policy is recorded here as the authoritative current decision set; older conflicting progress notes should be treated as superseded.
