@@ -259,3 +259,8 @@ When an account is suspended, the platform should notify the user by email. The 
 #### Suspension appeals (approved 20 November 2026)
 
 A suspended user may submit an appeal explaining why they believe the suspension was incorrect. An administrator should review the appeal and decide whether to uphold or remove the suspension. Where reasonably possible, the appeal should be reviewed by an administrator other than the person who made the original suspension decision, to support impartiality. The appeal submission, reviewer, decision, reason and relevant timestamps should be recorded for audit purposes. Exact appeal submission limits, review deadlines, notification templates and escalation process remain TBD.
+
+
+#### Appeal attempt limit (approved 20 November 2026)
+
+A user may submit a maximum of three appeals for each individual suspension decision. A new suspension decision arising from a separate incident provides a new allowance of up to three appeals. The platform must count and enforce appeal attempts separately for each suspension decision. The policy for withdrawn, duplicate or incomplete appeals remains to be specified.
