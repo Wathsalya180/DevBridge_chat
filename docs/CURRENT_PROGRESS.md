@@ -218,4 +218,5 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - Verified Python compilation with `python -m py_compile .\\app\\models\\user.py`.
 - Verified SQLAlchemy import and metadata registration. The `users` table was discovered, both named check constraints were present, and the `uq_users_email_lower` index was present.
 - This confirms the ORM model and metadata registration only. No Alembic revision has been generated or applied, and no application table has yet been created in PostgreSQL.
-- Next: commit and push the verified model files to the application repository, then implement the remaining four approved models before generating and reviewing the first Alembic migration.
+- Source commit and push verified: `ae37dfd` — “Add User SQLAlchemy model”. The commit adds `backend/app/models/user.py` and updates `backend/app/models/__init__.py`; the GitHub `main` branch was checked and the `user.py` file is present.
+- Next: implement and verify the remaining four approved models before generating and reviewing the first Alembic migration.
