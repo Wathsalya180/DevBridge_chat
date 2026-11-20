@@ -144,3 +144,6 @@ When updating progress:
 
 
 - **Email/username uniqueness and profile cardinality decisions (approved 20 November 2026):** `users.email` is unique case-insensitively; `developer_profiles.username` is unique case-sensitively, so values differing only by case are distinct. Every DEVELOPER account must have exactly one `developer_profiles` row, and every COMPANY account must have exactly one `company_profiles` row. Create the corresponding profile automatically during registration, with account and profile creation handled atomically. This is a design decision; implementation and database constraints are pending.
+
+
+- **Student verification eligibility (approved 20 November 2026):** only developers whose current `developer_type` is `STUDENT` may submit new enrollment-proof verification documents. If they later change to `PROFESSIONAL`, retain all existing verification records/history but do not accept new student-proof submissions while they are PROFESSIONAL. Enforce this in backend logic and add supporting database constraints where appropriate.
