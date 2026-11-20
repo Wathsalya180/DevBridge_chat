@@ -37,7 +37,8 @@ These are logical areas, not a finalized entity/table list.
 
 ### Registration and administrator access
 
-- Public registration is allowed only for `DEVELOPER` and `COMPANY` accounts.
+- Each account has exactly one platform-level role; a single account cannot simultaneously act as both a Developer and a Company.
+- Public registration is allowed only for `DEVELOPER` and `COMPANY` accounts. Each public account chooses one of these roles at registration.
 - `ADMIN` remains a valid platform-level role, but administrator accounts must be provisioned separately through a secure, administrator-controlled process. There is no public administrator registration option.
 - The backend must enforce this restriction. It must not trust a role supplied by a public registration request; the accepted public roles are explicitly allow-listed as `DEVELOPER` and `COMPANY`.
 - The exact secure provisioning mechanism for the first administrator account remains to be selected (for example, a controlled one-time setup/seed process).
