@@ -214,3 +214,8 @@ Only developer accounts whose current `developer_type` is `STUDENT` may submit n
 #### Student verified-status rule (approved 20 November 2026)
 
 A developer is considered a verified student only when both checks are complete: (1) the university email address has been successfully verified, and (2) an admin has approved at least one student-enrollment document. Completing only one check is insufficient; student verification remains pending until both conditions are satisfied. The backend must calculate/enforce this status from the two independent verification outcomes.
+
+
+#### University-email change rule (approved 20 November 2026)
+
+A student may change their university email address, but the new address must be verified again. When the address changes, university-email verification returns to pending, so the developer is not considered a verified student until the new address is verified. Existing student-enrollment document records and their review history are retained; an already approved document remains on record. The backend must invalidate the previous university-email verification state and issue a new verification challenge for the replacement address.
