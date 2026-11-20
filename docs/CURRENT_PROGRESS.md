@@ -159,3 +159,6 @@ When updating progress:
 
 
 - **Student-to-professional transition (approved 20 November 2026):** a developer may update `developer_type` from `STUDENT` to `PROFESSIONAL` after graduation. Keep the same account/profile and preserve all past commitments, activities, projects, applications, submissions, evaluations, ranking/performance history, Premium eligibility history, and student-verification records. Do not reset or delete historical data. Professional accounts cannot submit new student-enrollment proof.
+
+
+- **Professional-to-student transition (approved 20 November 2026):** professionals may change their existing profile back to `STUDENT` (e.g. when starting a university program). Keep the same account and all historical records unchanged. They must verify their current university email and obtain admin approval for an enrollment document again; until both checks pass, student verification remains pending.
