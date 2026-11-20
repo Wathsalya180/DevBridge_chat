@@ -168,3 +168,6 @@ When updating progress:
 
 
 - **Account reactivation (approved 20 November 2026):** users may request reactivation of a deactivated account if permanent deletion/anonymization has not been completed. Reactivation restores the same account identity after appropriate identity/security checks. If the selected personal-data/activity deletion process has already completed, the old account/history cannot be promised as recoverable; the person would need to register again. Exact reactivation checks and any grace period remain TBD.
+
+
+- **Administrator account suspension (approved 20 November 2026):** admins may suspend accounts that violate platform rules or require security review. Suspended users cannot log in or use platform features. Suspension preserves historical projects, applications, submissions, evaluations, commitments and performance records unchanged. An authorized admin may remove the suspension after review. Enforce this in authentication and protected backend APIs, and record the reason, acting admin and timestamps in an audit trail. Exact suspension reasons, appeals, notifications and time limits remain TBD.
