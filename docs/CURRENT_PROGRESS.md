@@ -205,3 +205,17 @@ These policies are design approvals. They do not mean the five ORM models, migra
 #### Email verification invalidation timestamp (approved 20 November 2026)
 
 Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new verification challenge is issued for the same user and verification purpose, mark the previously active challenge as invalidated by setting this timestamp. A challenge is usable only when it is unexpired, not already verified, and not invalidated. Keep previous challenge rows for history. Enforce at most one active challenge per user and verification purpose through the database where practical, and enforce token expiry, single-use behavior and resend rate limits in backend logic. This is an approved schema addition; it does not mean the ORM model or table has been implemented.
+
+## 11.9 First SQLAlchemy model implemented and verified (20 November 2026)
+
+<badge color="success">User ORM model registered and verified; no migration generated</badge>
+
+- Created `backend/app/models/user.py` with the SQLAlchemy `User` model mapped to the `users` table.
+- Implemented the approved UUID v4 primary key, login email, password hash, role, account status, nullable primary-email verification timestamp, and creation/update timestamps.
+- Added database check constraints restricting roles to `DEVELOPER`, `COMPANY`, or `ADMIN`, and account statuses to `ACTIVE`, `SUSPENDED`, or `DEACTIVATED`.
+- Added unique functional index `uq_users_email_lower` on `LOWER(email)`, enforcing case-insensitive uniqueness for login email.
+- Updated `backend/app/models/__init__.py` to import `User`, allowing Alembic's `app.models` import to register the model metadata.
+- Verified Python compilation with `python -m py_compile .\\app\\models\\user.py`.
+- Verified SQLAlchemy import and metadata registration. The `users` table was discovered, both named check constraints were present, and the `uq_users_email_lower` index was present.
+- This confirms the ORM model and metadata registration only. No Alembic revision has been generated or applied, and no application table has yet been created in PostgreSQL.
+- Next: commit and push the verified model files to the application repository, then implement the remaining four approved models before generating and reviewing the first Alembic migration.
