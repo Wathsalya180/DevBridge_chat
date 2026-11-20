@@ -105,6 +105,12 @@ The first table's proposed columns and rules have been reviewed and approved:
 
 The email column stores the personal login email, not the university email. The detailed allowed status values, defaults, check constraints and index strategy will be finalized during implementation. This is an approved design, not an implemented table.
 
+
+
+#### developer_profiles table — proposed optional profile links
+
+The proposed developer profile includes optional GitHub, LinkedIn, portfolio website, Instagram profile and profile-image URL fields. None of these links or the profile image is required; developers, including students who do not yet have a portfolio, may leave them empty and add them later. The complete developer_profiles schema is still under review and has not been approved or implemented.
+
 ## 6.3 Relationship concepts
 
 - One company can own multiple projects.
