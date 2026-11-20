@@ -384,3 +384,12 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - Updated the application repository root `README.md` with the product overview, stack, team approach, incremental delivery, architecture link and current status.
 - The five current database tables are an implemented initial shared core, not the complete platform schema. Sprint 0 must design and review the full platform ERD and future domain tables before independent module feature development. Add later schema changes through new Alembic revisions; do not rewrite the applied initial migration.
 - No feature API was implemented in this planning milestone. Continue with shared architecture/database/API/Git foundation work rather than starting registration feature coding immediately.
+
+
+## 11.19 Shared skills and technology catalogue approved at conceptual level (20 November 2026)
+
+- The user approved including a shared Skills and Technologies system in the full database design.
+- The catalogue is shared across developer profiles, demo projects and live projects; separate skill lists per project type will not be created.
+- Proposed conceptual entities: `skills` (canonical catalogue), `developer_skills` (developer-to-skill association with optional self-reported proficiency details), and `project_skill_requirements` (project-to-skill association with required/preferred designation and optional minimum proficiency).
+- The many-to-many relationships, reuse across project types, duplicate-skill prevention, category/alias curation and future discovery/matching use are recorded in `docs/DATABASE_DESIGN.md`.
+- These are conceptual design decisions only. No new ORM models, tables or migrations were created.
