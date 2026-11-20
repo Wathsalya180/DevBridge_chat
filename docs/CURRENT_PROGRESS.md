@@ -183,3 +183,6 @@ When updating progress:
 
 
 - **Appeal limit (approved 20 November 2026):** only one appeal is allowed per suspension decision. A separate future suspension decision gives the user a new appeal opportunity. The platform must prevent multiple appeals for the same suspension.
+
+
+- **Access while an appeal is pending (approved 20 November 2026):** the account stays suspended throughout appeal review. Access is restored only if the appeal is accepted and an authorized administrator removes the suspension.
