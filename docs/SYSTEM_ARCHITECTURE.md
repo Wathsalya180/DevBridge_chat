@@ -105,3 +105,8 @@ The MVP should statically inspect code and documentation. Do not run untrusted c
 ## 3.8 Shared skills and technology catalogue
 
 DevBridge uses one shared skills catalogue across developer profiles, demo projects and live projects. Developers associate catalogue skills with their profiles through a developer-skill relationship; companies associate the same catalogue skills with projects through project-skill requirements. Each project requirement distinguishes required from preferred skills. This supports future discovery and matching without duplicating technology names across modules. The detailed schema is documented in `DATABASE_DESIGN.md`; the skill entities remain planned and are not implemented.
+
+
+## 3.9 Shared project catalogue and categories
+
+Demo and live projects use a shared `projects` model, distinguished by project type, with type-specific workflows represented by related entities. A project can belong to multiple categories through a project-category association. Project skills reuse the shared skills catalogue. Detailed conceptual entities and pending schema decisions are recorded in `DATABASE_DESIGN.md`; these project-domain tables are not yet implemented.
