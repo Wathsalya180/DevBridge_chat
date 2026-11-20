@@ -264,3 +264,6 @@ A suspended user may submit an appeal explaining why they believe the suspension
 #### Appeal attempt limit (approved 20 November 2026)
 
 A user may submit a maximum of three appeals for each individual suspension decision. A new suspension decision arising from a separate incident provides a new allowance of up to three appeals. The platform must count and enforce appeal attempts separately for each suspension decision. The policy for withdrawn, duplicate or incomplete appeals remains to be specified.
+
+
+**Appeal limit (approved 20 November 2026):** A user may submit only one appeal for each suspension decision. A later, separate suspension decision creates a new appeal opportunity. The platform must prevent duplicate appeals for the same suspension.
