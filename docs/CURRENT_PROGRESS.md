@@ -147,3 +147,6 @@ When updating progress:
 
 
 - **Student verification eligibility (approved 20 November 2026):** only developers whose current `developer_type` is `STUDENT` may submit new enrollment-proof verification documents. If they later change to `PROFESSIONAL`, retain all existing verification records/history but do not accept new student-proof submissions while they are PROFESSIONAL. Enforce this in backend logic and add supporting database constraints where appropriate.
+
+
+- **Company verification workflow (approved 20 November 2026):** new companies start as `PENDING`; only admins can set `VERIFIED` or `REJECTED`; rejected companies may update/resubmit verification information for another review; retain review history when that feature is designed. Only `VERIFIED` companies may publish live projects. Enforce permissions in the backend.
