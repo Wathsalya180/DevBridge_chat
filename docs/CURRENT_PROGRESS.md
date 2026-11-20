@@ -322,3 +322,23 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - This completes the consolidated review of the five initial ORM models. No Alembic revision has been generated or applied, and no application tables have been created in PostgreSQL.
 - Next: generate the first Alembic revision, inspect its generated operations and SQL (including the functional and partial unique indexes, check constraints, UUID columns and foreign-key dependency order), and only then decide whether to apply it to the local development database.
 
+
+
+## 11.16 Initial database migration generated, reviewed, applied and verified (20 November 2026)
+
+<badge color="success">Initial five-table schema created in local PostgreSQL; migration committed and pushed</badge>
+
+- Generated the first Alembic revision from the five registered SQLAlchemy models while working from the `backend` directory:
+  - Revision: `3e48e81352a0`
+  - File: `backend/migrations/versions/3e48e81352a0_create_initial_database_tables.py`
+  - Message: `Create initial database tables`.
+- Reviewed the generated migration and corrected malformed SQL text in the email-verification partial-index predicate. The migration now uses `verified_at IS NULL AND invalidated_at IS NULL` in both upgrade and downgrade index definitions.
+- Confirmed the `student_verifications` review-consistency constraint preserves the approved PENDING, APPROVED and REJECTED field rules.
+- Python compilation of the migration file completed without errors using `python -m py_compile`.
+- Generated an offline SQL preview using `python -m alembic upgrade head --sql`. Reviewed the SQL and confirmed it includes all five application tables, the `alembic_version` table, expected foreign keys, check constraints, the case-insensitive users-email index, the active email-verification partial unique index, UUID columns and timezone-aware timestamps.
+- Applied the migration to the local PostgreSQL `devbridge` database using `python -m alembic upgrade head`. Alembic reported the upgrade from the base revision to `3e48e81352a0` successfully.
+- Verified the database directly with `psql -U postgres -d devbridge -c "\\dt"`. The result listed all five application tables: `users`, `developer_profiles`, `company_profiles`, `email_verifications` and `student_verifications`, plus `alembic_version`.
+- Committed the migration file in the application repository as `22be8c3` — “Add initial database migration”. The user confirmed that the commit was pushed to `origin/main`.
+- The local database now has the initial schema. This is a development-database milestone; it does not mean authentication, registration workflows, verification workflows or other application APIs have been implemented.
+- Keep `backend/.env` and all database credentials out of Git. Future schema changes must be made through new Alembic revisions rather than editing an already-applied migration.
+- Next: verify the pushed migration in the application repository, then proceed to the next backend implementation milestone using the approved schema.
