@@ -219,4 +219,21 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - Verified SQLAlchemy import and metadata registration. The `users` table was discovered, both named check constraints were present, and the `uq_users_email_lower` index was present.
 - This confirms the ORM model and metadata registration only. No Alembic revision has been generated or applied, and no application table has yet been created in PostgreSQL.
 - Source commit and push verified: `ae37dfd` — “Add User SQLAlchemy model”. The commit adds `backend/app/models/user.py` and updates `backend/app/models/__init__.py`; the GitHub `main` branch was checked and the `user.py` file is present.
-- Next: implement and verify the remaining four approved models before generating and reviewing the first Alembic migration.
+- Next: implement and verify the remaining three approved models before generating and reviewing the first Alembic migration.
+
+
+## 11.10 Second SQLAlchemy model implemented and verified (20 November 2026)
+
+<badge color="success">DeveloperProfile ORM model registered and verified; source pushed</badge>
+
+- Created `backend/app/models/developer_profile.py` with the `DeveloperProfile` model mapped to `developer_profiles`.
+- Implemented the approved shared UUID primary key and foreign key from `developer_profiles.user_id` to `users.id`, enforcing the one-to-one profile key relationship.
+- Added the `ck_developer_profiles_type` check constraint allowing only `STUDENT` or `PROFESSIONAL`.
+- Added the case-sensitive unique constraint `uq_developer_profiles_username`.
+- Implemented the approved full name, username, developer type, optional university email, bio, profile image URL, GitHub, LinkedIn, portfolio and Instagram fields, plus creation/update timestamps.
+- Updated `backend/app/models/__init__.py` to import `DeveloperProfile` alongside `User`.
+- Verified Python syntax using `python -m py_compile .\\app\\models\\developer_profile.py`.
+- Verified SQLAlchemy metadata registration: both `users` and `developer_profiles` were discovered; the developer-type check and username uniqueness constraints were present; and the foreign key target was confirmed as `users.id`.
+- Source commit and push verified: `b3b17a3` — “Add DeveloperProfile SQLAlchemy model”. The GitHub `main` branch was checked and the model file is present.
+- No Alembic revision has been generated or applied, and no application tables have yet been created in PostgreSQL.
+- Next: implement and verify the remaining three approved models (`CompanyProfile`, `StudentVerification` and `EmailVerification`) before generating and reviewing the first Alembic migration.
