@@ -91,6 +91,8 @@
 - **Student access while verification is pending (agreed 20 November 2026):** students can use ordinary developer features, including profile creation, browsing projects, demo submissions and performance-history building, while their verification is pending. They are not treated as verified students and cannot use benefits or permissions that explicitly require verified-student status until both university-email verification and enrollment-proof review are approved.
 - **Primary-key strategy (agreed 20 November 2026):** use UUID primary keys for application entities, PostgreSQL's native UUID column type, and backend-generated UUID version 4 identifiers. Foreign keys referencing these entities will also use UUID.
 
+- **Initial database table scope (agreed 20 November 2026):** start with five core tables: `users`, `developer_profiles`, `company_profiles`, `student_verifications` and `email_verifications`. These are design scope only; no ORM models or tables have been implemented yet. Detailed columns and relationships remain to be finalized. Feature tables such as projects, submissions, evaluations, subscriptions and live applications will be designed in later milestones.
+
 ## 11.6 Open decisions / blockers
 
 - Finalize the initial database schema/ER diagram and identify the first model module before generating the first Alembic migration.
