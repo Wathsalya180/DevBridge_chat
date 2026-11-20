@@ -114,4 +114,4 @@ Demo and live projects use a shared `projects` model, distinguished by project t
 
 ### Project publishing lifecycle
 
-Companies can save projects as drafts before publication. The shared project lifecycle is planned as DRAFT, PUBLISHED, CLOSED and ARCHIVED, with project-type-specific backend rules. Only VERIFIED companies may publish LIVE projects. The backend enforces publication eligibility; this lifecycle is not yet implemented.
+Companies can save projects as drafts before publication. The shared project lifecycle is DRAFT, PUBLISHED, CLOSED and ARCHIVED, with project-type-specific backend rules. A published project automatically becomes CLOSED when its deadline passes; the company may also close it manually earlier. The backend must prevent new submissions/applications after closure. Only VERIFIED companies may publish LIVE projects. Scheduling, timezone and deadline-extension details remain to be designed; this lifecycle is not yet implemented.
