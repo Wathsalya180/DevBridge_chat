@@ -403,3 +403,12 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - The project-domain concept also includes `project_requirements`, `project_attachments` and the already-approved `project_skill_requirements`.
 - These decisions and open schema details are documented in `docs/DATABASE_DESIGN.md` and `docs/SYSTEM_ARCHITECTURE.md`.
 - This is conceptual design only. No new project ORM models, database tables or migrations were created.
+
+
+## 11.21 Project draft and publishing lifecycle decision (20 November 2026)
+
+- The user approved allowing companies to save projects as drafts before publishing.
+- Conceptual shared lifecycle: `DRAFT` → `PUBLISHED` → `CLOSED` → `ARCHIVED`.
+- Drafts are not publicly discoverable; closed projects accept no new submissions/applications; archived projects remain for history/reference.
+- LIVE project publication is restricted to VERIFIED companies, enforced by the backend.
+- Exact transition/reopening/deadline rules remain open. This is design only; no project status model, table or migration has been created.
