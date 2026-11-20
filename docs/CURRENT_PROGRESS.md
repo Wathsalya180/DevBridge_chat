@@ -162,3 +162,6 @@ When updating progress:
 
 
 - **Professional-to-student transition (approved 20 November 2026):** professionals may change their existing profile back to `STUDENT` (e.g. when starting a university program). Keep the same account and all historical records unchanged. They must verify their current university email and obtain admin approval for an enrollment document again; until both checks pass, student verification remains pending.
+
+
+- **Account deactivation and deletion choice (approved 20 November 2026):** when requesting account deletion, users will be offered a choice between (1) deactivating the account while retaining past activity, or (2) deactivating the account and deleting personal details/activity that can safely be deleted. If deleting a historical record would damage shared project, company or evaluation data, anonymize/de-identify the user's association while preserving the integrity of the shared record. Retain only information necessary for legitimate security, audit, financial, dispute-resolution or legal obligations, for the applicable period. Exact retention periods, legal basis, anonymization design, deletion workflow and confirmation/grace period remain TBD; implementation must cover related records and stored files.
