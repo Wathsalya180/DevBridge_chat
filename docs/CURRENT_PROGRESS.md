@@ -32,7 +32,7 @@
 - GET `/` returns a welcome message and backend-running status; it was tested successfully through the running local API.
 - GET `/health/database` was added to the general router. It receives a SQLAlchemy session through `Depends(get_db)`, executes `SELECT 1`, and returns a healthy/connected response when the query succeeds. Database failures return HTTP 503 without exposing internal exception details.
 - The local Uvicorn server started successfully with `python -m uvicorn app.main:app --reload`; application startup completed without errors.
-- The database health endpoint was tested in a browser and returned `{"status":"healthy","database":"connected","message":"PostgreSQL connection successful"}`.
+- The database health endpoint was tested in a browser and returned a healthy/connected response.
 - The original GET `/` endpoint was retested after adding the health endpoint and continued to return the expected welcome response.
 - SQLAlchemy 2.1.9, Psycopg 3.3.9 (including binary distribution), Alembic 1.20.1 and python-dotenv 1.2.4 were installed in the backend virtual environment.
 - `backend/requirements.txt` contains the pinned backend packages and their installed dependencies. The earlier committed copy was UTF-16; it was regenerated as UTF-8 and committed as a text file.
@@ -63,7 +63,7 @@
 - After the password reset, both localhost rules were restored to `scram-sha-256` and the PostgreSQL 18 Windows service was restarted. Do not leave `trust` enabled.
 - A subsequent `psql -U postgres -h localhost` login succeeded, confirming password authentication after restoration.
 - The `devbridge` database was created and appeared in the output of `\\l`; its owner is `postgres`, encoding is UTF8.
-- The user successfully connected to the database with `\\c devbridge`; psql confirmed: “You are now connected to database \"devbridge\" as user \"postgres\".” The prompt changed to `devbridge=#`.
+- The user successfully connected to the database with `\\c devbridge`; psql confirmed connection to database `devbridge`.
 - Running `\\dt` reported no tables, which was expected before schema creation.
 - SQLAlchemy connectivity is verified from Python: a connection was opened, `SELECT 1` executed successfully and returned `1`.
 - SQLAlchemy session creation, query execution and closing are also verified.
@@ -86,10 +86,12 @@
 - Performance/ranking factors discussed: quality, difficulty, success rate, consistency, deadlines and company evaluation. Exact weights are undecided.
 - Team division: module/vertical-feature ownership, not a permanent frontend/backend split.
 - Developer account classification: the platform role is `DEVELOPER`, with a separate developer type of `STUDENT` or `PROFESSIONAL`. A developer may change type later (for example, after graduating and entering professional work) without creating a new account or losing submissions, evaluations, performance/ranking history or Premium eligibility. Exact change-validation requirements remain TBD.
+- **Public registration policy (agreed 20 November 2026):** public users may register only as `DEVELOPER` or `COMPANY`. `ADMIN` is a valid platform role, but administrator accounts are provisioned separately through a secure administrator-controlled process. Public registration must reject attempts to submit `ADMIN` as the requested role.
 
 ## 11.6 Open decisions / blockers
 
 - Finalize the initial database schema/ER diagram and identify the first model module before generating the first Alembic migration.
+- Decide the secure one-time provisioning mechanism for the first administrator account.
 - Decide exact authentication approach. The platform role categories and developer subtype distinction are agreed; detailed authorization rules remain to be designed.
 - Decide whether unverified companies may publish demo projects.
 - Define rubric versioning and submission retry rules.
@@ -108,7 +110,6 @@ When updating progress:
 - Move completed checklist items only when verified.
 - Preserve old decisions in Git history; explain changes in commit messages.
 - Keep uncertain items marked TBD.
-
 
 ## 11.8 Alembic migration setup
 
