@@ -51,6 +51,14 @@ These are logical areas, not a finalized entity/table list.
 - The backend must enforce this restriction. It must not trust a role supplied by a public registration request; the accepted public roles are explicitly allow-listed as `DEVELOPER` and `COMPANY`.
 - The exact secure provisioning mechanism for the first administrator account remains to be selected (for example, a controlled one-time setup/seed process).
 
+### Email address policy (agreed 20 November 2026)
+
+- `users.email` is the account's primary login email and is kept separate from a university email address.
+- A developer's university email is stored separately and is used for university-mailbox verification and student verification; it does not replace the login email.
+- A developer can continue using the same primary login email after graduation, even if access to the university mailbox ends.
+- University-email verification confirms control of that mailbox only. Current enrollment must still be checked through the separate enrollment-proof review described below.
+- The exact column placement, uniqueness rules, and whether the university-email field is nullable for non-student developers will be finalized in the detailed initial schema.
+
 ### Student verification
 
 - Student developers must complete both university-email verification and university-enrollment proof verification to receive verified-student status.
