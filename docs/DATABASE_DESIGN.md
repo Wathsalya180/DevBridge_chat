@@ -63,6 +63,19 @@ These are logical areas, not a finalized entity/table list.
 - University email domains may vary. Domain matching can be a supporting check, but must not replace the proof review unless a trusted institution/domain verification process is established.
 - Exact accepted file types, retention period and reviewer workflow remain to be decided.
 
+
+### Initial implementation scope (agreed)
+
+The first database milestone will contain these five core tables:
+
+1. `users` — login identity, password hash, one platform role, account status and timestamps.
+2. `developer_profiles` — one-to-one developer profile, including `STUDENT` or `PROFESSIONAL` developer type and shared profile fields.
+3. `company_profiles` — one-to-one company profile linked to a company-role user.
+4. `student_verifications` — enrollment-proof submission metadata, review status, reviewer and decision history.
+5. `email_verifications` — short-lived, single-use email verification challenges, including a protected token/code hash, expiry and consumption/verification state.
+
+These five tables are the agreed first implementation scope, not yet implemented. Detailed columns, constraints, indexes, status values and exact relationships must be designed before creating the SQLAlchemy models and first Alembic migration. Additional feature tables (projects, rubrics, submissions, evaluations, subscriptions, live applications and others) will be introduced in later milestones as their modules are designed.
+
 ## 6.3 Relationship concepts
 
 - One company can own multiple projects.
