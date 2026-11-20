@@ -414,3 +414,31 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - The user approved automatic transition from `PUBLISHED` to `CLOSED` when the project deadline passes; the company may also close a published project manually before the deadline.
 - The backend must reject new submissions/applications after closure. Scheduling mechanism, timezone handling, deadline extensions and reopening behavior remain open.
 - This is design only; no project status model, table, scheduled job or migration has been created.
+
+
+## 11.22 Additional Sprint 0 decisions approved (20 November 2026)
+
+The user supplied decisions for the remaining Sprint 0 checklist:
+
+- Deadline extensions are allowed only while a project is `PUBLISHED`.
+- Reopening a `CLOSED` project requires a company request and admin approval.
+- Companies may edit published projects; material deadline, requirement and rubric changes notify affected participants. Rubrics must be versioned.
+- Companies may close/cancel projects early; existing submissions/applications and history remain accessible. Developers can see how many projects a company has cancelled midway.
+- Developers may also withdraw from an ongoing project; their own mid-project withdrawal must be visible in their profile/history, separately from company cancellation. Effects on ranking and Premium eligibility remain open.
+- Late-submission policy is selected by the company/project owner and must be communicated to developers.
+- Multiple submissions are allowed until the deadline; the latest valid submission is evaluated by default.
+- Existing submissions retain their original rubric version; later submissions use the updated rubric version.
+- AI evaluation starts immediately after a valid submission.
+- Demo projects are publicly viewable. Live-project visibility is controlled by the company/project owner; exact audience levels remain to be specified.
+- Project resources support both uploaded files and external links.
+- Users may suggest skills/technologies for admin approval; admins manage the project-category catalogue.
+- Notifications support both in-app and email.
+- Account deletion offers a user choice between the agreed approaches, subject to the grace period, retention and legal/privacy review.
+- Important administrative, company and security actions are recorded in audit logs.
+- Sprint duration is two weeks.
+- Module ownership will be rebalanced together before Sprint 1; both collaborators remain full-stack owners of their assigned modules.
+- Use REST/JSON APIs with consistent status codes and error responses.
+- Use Alembic migrations for schema changes.
+- Use feature branches and pull requests, with review before merging into `main`.
+
+These decisions update the conceptual design only. No new application tables, APIs, UI screens, background jobs or migrations were implemented by this decision-record update. Detailed visibility levels, late-submission configuration, withdrawal/cancellation scoring effects and other explicitly open rules must be specified during their feature design.
