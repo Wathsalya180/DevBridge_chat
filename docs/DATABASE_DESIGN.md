@@ -401,3 +401,48 @@ Companies may save a project as a draft before publishing it. The conceptual pro
 The same high-level lifecycle is intended for both DEMO and LIVE projects, while backend business rules determine the actions allowed for each project type. In particular, a LIVE project may be published only by a VERIFIED company. The backend must enforce this restriction; frontend visibility is not sufficient.
 
 A project must automatically transition from `PUBLISHED` to `CLOSED` when its configured deadline passes. A company may also close its own published project manually before the deadline. The backend must enforce both transitions and prevent new submissions/applications once closed. The exact scheduling mechanism, timezone handling, deadline-extension rules and reopening behavior remain to be designed. This is an approved conceptual rule, not an implemented status enum, database constraint or scheduled job; no project tables or migrations have been created.
+
+
+## 6.7 Sprint 0 product and platform decisions approved (20 November 2026)
+
+The following decisions were approved for the conceptual design. They must be reflected in the detailed schema, API contracts and acceptance criteria before the relevant feature is implemented.
+
+### Project lifecycle, editing and cancellation
+- A company may extend a project deadline only while the project is `PUBLISHED`.
+- Reopening a `CLOSED` project requires a company request and admin approval; it must not reopen automatically.
+- Companies may edit published project information. Material changes to deadlines, requirements or rubrics must notify affected participants. Rubric changes preserve versions; submissions remain associated with the rubric version applicable to them.
+- A company may cancel/close its project early. Existing submissions/applications and history remain accessible; the project is not permanently deleted.
+- The platform should expose company cancellation history/counts to developers so they can make informed decisions about company reliability.
+- A developer may withdraw/stop participating in an ongoing project. This must be recorded in that developer's own profile/performance history as a withdrawal or early exit, distinct from a company cancellation. Exact effects on ranking and Premium eligibility remain to be defined; do not automatically treat every withdrawal as a failed project without a separately approved rule.
+
+### Demo submissions and evaluation
+- Late-submission handling is configurable by the company/project owner; the project must clearly communicate its policy before developers submit. The backend enforces the configured policy.
+- Multiple submission attempts are allowed until the deadline; the latest valid submission is the one evaluated under the default policy.
+- Rubric changes are versioned. Existing submissions retain the rubric version applicable to them; later submissions use the updated version.
+- AI evaluation starts immediately after a valid submission is received. Any reevaluation must be explicitly controlled and recorded.
+
+### Visibility, attachments and catalogues
+- Demo projects are publicly viewable. Live-project visibility is controlled by the company/project owner, who decides the intended audience/visibility setting. Exact visibility levels and access rules must be specified in the live-project design; backend authorization must enforce them.
+- Project attachments support both direct file uploads and external links, subject to safe file validation and access controls.
+- Users may suggest skills/technologies; admins curate and approve additions to the canonical shared catalogue.
+- Admins manage the canonical project-category catalogue; companies select from available categories rather than creating categories directly.
+
+### Platform-wide policies
+- Support both in-app and email notifications.
+- Account deletion offers the user a choice between the approved deletion/anonymization approaches, subject to the 30-day grace period, retention obligations and legal/privacy review.
+- Record important security, company and administrative actions in audit logs, including actor, timestamp and relevant action/change details.
+
+### Collaboration and engineering conventions
+- Use two-week sprints.
+- Before Sprint 1, the two collaborators will rebalance module ownership together; each person remains responsible for complete full-stack modules.
+- Use REST APIs with JSON, consistent HTTP status codes and standardized error responses.
+- Use Alembic migrations for all database schema changes; do not manually alter shared schemas outside the migration workflow.
+- Use feature branches and pull requests; review changes before merging into `main`.
+
+### Still to be specified during feature design
+- Exact live-project visibility choices and their access rules.
+- How companies configure late-submission policies.
+- Whether withdrawal/cancellation events affect ranking, scores or Premium eligibility, and under what conditions.
+- Exact notification preferences and delivery rules.
+- Account-deletion legal basis, retention periods and operational implementation.
+- Reopening request workflow, deadline-extension audit details and material-change notification content.
