@@ -26,6 +26,15 @@ PostgreSQL is the planned relational database. The final schema has not yet been
 
 These are logical areas, not a finalized entity/table list.
 
+### Developer account types
+
+- The platform-level account role is `DEVELOPER`, `COMPANY` or `ADMIN`.
+- A Developer account also has a developer type: `STUDENT` or `PROFESSIONAL`. This is a subtype/profile classification, not a separate platform role or separate account.
+- Student-specific profile details may include institution, course/degree, academic year and expected graduation date.
+- Professional-specific profile details may include current company (optional), job title and years of experience.
+- A developer may change their type from `STUDENT` to `PROFESSIONAL` later. The account identity and historical project submissions, evaluations, performance records, ranking history and Premium eligibility must remain associated with the same developer account. The change should be recorded for audit/history where appropriate.
+- Exact validation rules and whether supporting evidence is required for a type change remain to be defined.
+
 ## 6.3 Relationship concepts
 
 - One company can own multiple projects.
