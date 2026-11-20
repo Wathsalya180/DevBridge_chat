@@ -1,6 +1,6 @@
 # 11. Current Progress and Decision Log
 
-**Last consolidated from project conversations:** 19 November 2026. This document should be updated whenever code or decisions change.
+**Last consolidated from project conversations:** 20 November 2026. This document should be updated whenever code or decisions change.
 
 ## 11.1 Repository separation
 
@@ -21,7 +21,7 @@
 
 ## 11.3 Backend progress
 
-<badge color="success">Basic API tested; database libraries installed</badge>
+<badge color="success">Basic API and database connection tested</badge>
 
 - Python virtual environment created under `backend/.venv` and activated for package installation.
 - Python version in the environment: 3.15.0.
@@ -31,28 +31,31 @@
 - General router: `backend/app/routes/general.py`.
 - GET `/` returns a welcome message and backend-running status.
 - The endpoint and FastAPI `/docs` were opened and tested locally.
-- SQLAlchemy 2.1.9, Psycopg 3.3.9 (including binary distribution), Alembic 1.20.1 and python-dotenv 1.2.4 were successfully installed in the backend virtual environment.
-- These database libraries are installed only; database connection code, ORM models, migrations and application-level connection testing are not yet confirmed.
-- The initial backend structure was prepared for Git. Confirm the latest application-repository commit if exact remote state is needed.
-- Authentication, project APIs, database integration and AI evaluation are not yet confirmed implemented.
+- SQLAlchemy 2.1.9, Psycopg 3.3.9 (including binary distribution), Alembic 1.20.1 and python-dotenv 1.2.4 were installed in the backend virtual environment.
+- The installed database-related packages and FastAPI/Uvicorn are listed in `backend/requirements.txt` (confirmed by searching the file).
+- New configuration file `backend/app/core/database.py` reads settings from `backend/.env`, validates required settings, builds a SQLAlchemy URL with `URL.create()` (so password characters are handled safely), and creates an engine with `pool_pre_ping=True`.
+- A local `backend/.env` file was created for credentials. The root `.gitignore` was checked with `git check-ignore backend/.env`, which returned `backend/.env`; the credentials file is ignored by Git.
+- A test run from the `backend` directory imported the engine, opened a connection, executed SQL `SELECT 1`, and returned `1`. This confirms application-level PostgreSQL connectivity from Python/SQLAlchemy.
+- Database session/dependency setup, ORM models, Alembic migrations and application API integration are not yet confirmed implemented.
+- Authentication, project APIs and AI evaluation are not yet confirmed implemented.
 
 ## 11.4 Database progress
 
-<badge color="success">PostgreSQL installed, authenticated and database connection verified</badge>
+<badge color="success">PostgreSQL installed, authenticated and SQLAlchemy connection verified</badge>
 
 - User confirmed PostgreSQL 18 was installed on Windows.
 - Direct execution confirmed the installed command-line client: `psql (PostgreSQL) 18.7`.
-- The executable exists at `C:\Program Files\PostgreSQL\18\bin\psql.exe`.
-- The Windows PATH was corrected to `C:\Program Files\PostgreSQL\18\bin`; a new CMD window successfully ran `psql --version`.
+- The executable exists at `C:\\Program Files\\PostgreSQL\\18\\bin\\psql.exe`.
+- The Windows PATH was corrected to `C:\\Program Files\\PostgreSQL\\18\\bin`; a new CMD window successfully ran `psql --version`.
 - The initial `postgres` password was not available. The password was reset locally by temporarily changing only the IPv4 and IPv6 localhost host-authentication rules in `pg_hba.conf` from `scram-sha-256` to `trust`.
 - After the password reset, both localhost rules were restored to `scram-sha-256` and the PostgreSQL 18 Windows service was restarted. Do not leave `trust` enabled.
 - A subsequent `psql -U postgres -h localhost` login succeeded, confirming password authentication after restoration.
-- The `devbridge` database was created and appeared in the output of `\l`; its owner is `postgres`, encoding is UTF8.
-- The user successfully connected to the database with `\c devbridge`; psql confirmed: “You are now connected to database "devbridge" as user "postgres".” The prompt changed to `devbridge=#`.
-- Running `\dt` reported no tables, which is expected because no application schema has been created yet.
-- This verifies the PostgreSQL server, password authentication and empty DevBridge database connection. It does not yet verify application-level connectivity.
-- No application tables/schema or SQLAlchemy/Alembic integration are confirmed yet.
-- Do not commit database passwords or other secrets. Use a local environment file excluded from Git.
+- The `devbridge` database was created and appeared in the output of `\\l`; its owner is `postgres`, encoding is UTF8.
+- The user successfully connected to the database with `\\c devbridge`; psql confirmed: “You are now connected to database \"devbridge\" as user \"postgres\".” The prompt changed to `devbridge=#`.
+- Running `\\dt` reported no tables, which was expected before schema creation.
+- SQLAlchemy connectivity is now verified from Python: a connection was opened, `SELECT 1` executed successfully and returned `1`.
+- No application tables/schema or Alembic migrations are confirmed yet.
+- Do not commit database passwords or other secrets. Use the local `backend/.env` file excluded from Git.
 
 ## 11.5 Agreed product decisions
 
@@ -71,10 +74,7 @@
 
 ## 11.6 Open decisions / blockers
 
-- Update and verify `backend/requirements.txt` with the newly installed dependencies.
-- Check that the root Git ignore rules exclude the local environment file before creating it.
-- Configure a private backend connection string without committing credentials.
-- Implement and test SQLAlchemy database connectivity.
+- Configure database session/dependency management for FastAPI.
 - Finalize initial ER diagram and Alembic migration setup.
 - Decide exact auth approach and role model.
 - Decide whether unverified companies may publish demo projects.
