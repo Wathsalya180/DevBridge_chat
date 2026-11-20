@@ -323,3 +323,34 @@ The following consolidated decisions are the current approved policy and superse
 #### Email verification invalidation timestamp (approved 20 November 2026)
 
 Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new verification challenge is issued for the same user and verification purpose, mark the previously active challenge as invalidated by setting this timestamp. A challenge is usable only when it is unexpired, not already verified, and not invalidated. Keep previous challenge rows for history. Enforce at most one active challenge per user and verification purpose through the database where practical, and enforce token expiry, single-use behavior and resend rate limits in backend logic. This is an approved schema addition; it does not mean the ORM model or table has been implemented.
+
+
+## 6.3 Shared skills and technology catalogue (approved concept, 20 November 2026)
+
+The platform will include one shared, normalized skills/technology catalogue. Developers can associate skills with their profiles, and companies can attach skill requirements to projects. The same catalogue is reused for demo and live projects; do not create separate skill lists for each project type.
+
+### Proposed entities
+
+| Entity | Purpose | Key relationships |
+|---|---|---|
+| `skills` | Canonical catalogue of technologies and skills (for example Python, React, SQL, UI/UX design) | Referenced by developer-skill and project-skill association records |
+| `developer_skills` | Associates a developer profile with a skill and an optional proficiency level/experience detail | Many-to-many bridge between developer profiles and skills |
+| `project_skill_requirements` | Associates a project with a skill and records whether it is required or preferred; may include a minimum proficiency expectation | Many-to-many bridge between projects and skills |
+
+### Relationship outline
+
+- One skill can appear on many developer profiles.
+- One developer profile can list many skills.
+- One project can specify many skills.
+- One skill can be required or preferred by many projects.
+- The same project-skill requirement structure applies to both demo and live projects.
+- A project requirement must reference a catalogue skill, not an arbitrary duplicated text label.
+
+### Rules and open details
+
+- The catalogue should avoid duplicate entries for the same canonical skill. Skill naming, category/grouping, aliases (for example JS/JavaScript) and administrator curation rules need detailed design.
+- Developer proficiency is initially self-reported unless a later assessment process verifies it. Do not present self-reported proficiency as objectively certified.
+- Required versus preferred is stored per project-skill association.
+- Minimum proficiency, years of experience and importance/weight are optional design candidates; decide whether they are needed before finalizing columns.
+- Skill matching may later support project discovery and developer recommendations, but matching/ranking algorithms are not part of this schema decision.
+- These are approved conceptual entities and relationships, not implemented SQLAlchemy models or PostgreSQL tables.
