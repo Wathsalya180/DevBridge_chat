@@ -384,7 +384,7 @@ This is a many-to-many relationship: each project can have multiple categories, 
 - `project_attachments`: metadata and protected storage references for supporting documents/files.
 - `project_skill_requirements`: previously approved shared skill-catalogue association, distinguishing required and preferred skills.
 
-The project-category decision is approved. The complete column-level schema, category governance and type-specific fields remain to be reviewed. The shared project lifecycle is defined in Section 6.5; its detailed transition rules, reopening behavior and deadline behavior remain open. These are conceptual designs only; no project tables or migrations have been created.
+The project-category decision is approved. The complete column-level schema, category governance and type-specific fields remain to be reviewed. The shared project lifecycle is defined in Section 6.5; reopening behavior and any exceptional deadline extensions remain to be designed. These are conceptual designs only; no project tables or migrations have been created.
 
 
 ## 6.5 Project draft and publication lifecycle (DRAFT approved, 20 November 2026)
@@ -400,4 +400,4 @@ Companies may save a project as a draft before publishing it. The conceptual pro
 
 The same high-level lifecycle is intended for both DEMO and LIVE projects, while backend business rules determine the actions allowed for each project type. In particular, a LIVE project may be published only by a VERIFIED company. The backend must enforce this restriction; frontend visibility is not sufficient.
 
-This is an approved conceptual lifecycle, not an implemented status enum or database constraint. Exact transition rules, reopening behavior, deadline behavior, and whether additional statuses are needed remain to be designed.
+A project must automatically transition from `PUBLISHED` to `CLOSED` when its configured deadline passes. A company may also close its own published project manually before the deadline. The backend must enforce both transitions and prevent new submissions/applications once closed. The exact scheduling mechanism, timezone handling, deadline-extension rules and reopening behavior remain to be designed. This is an approved conceptual rule, not an implemented status enum, database constraint or scheduled job; no project tables or migrations have been created.
