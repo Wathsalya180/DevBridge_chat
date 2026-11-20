@@ -174,3 +174,6 @@ When updating progress:
 
 
 - **Suspension notification and appeal information (approved 20 November 2026):** notify suspended users by email. The notice should state that the account is suspended, explain the reason where safe and appropriate, and provide instructions for contacting administration or submitting an appeal. Do not disclose sensitive security-detection details that could undermine platform safety. Keep the suspension decision, reason, acting admin and timestamps in the audit trail. Exact appeal workflow, response deadlines and email templates remain TBD.
+
+
+- **Suspension appeals (approved 20 November 2026):** suspended users may appeal and explain why they believe the suspension was incorrect. An administrator reviews the appeal and decides whether to uphold or remove the suspension. Where reasonably possible, a different administrator should review it for impartiality. Record the appeal, reviewer, decision, reason and timestamps for audit. Submission limits, review deadlines, notifications and escalation remain TBD.
