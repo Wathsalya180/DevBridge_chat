@@ -165,3 +165,6 @@ When updating progress:
 
 
 - **Account deactivation and deletion choice (approved 20 November 2026):** when requesting account deletion, users will be offered a choice between (1) deactivating the account while retaining past activity, or (2) deactivating the account and deleting personal details/activity that can safely be deleted. If deleting a historical record would damage shared project, company or evaluation data, anonymize/de-identify the user's association while preserving the integrity of the shared record. Retain only information necessary for legitimate security, audit, financial, dispute-resolution or legal obligations, for the applicable period. Exact retention periods, legal basis, anonymization design, deletion workflow and confirmation/grace period remain TBD; implementation must cover related records and stored files.
+
+
+- **Account reactivation (approved 20 November 2026):** users may request reactivation of a deactivated account if permanent deletion/anonymization has not been completed. Reactivation restores the same account identity after appropriate identity/security checks. If the selected personal-data/activity deletion process has already completed, the old account/history cannot be promised as recoverable; the person would need to register again. Exact reactivation checks and any grace period remain TBD.
