@@ -254,3 +254,8 @@ Administrators may suspend accounts that violate DevBridge's rules or require se
 #### Suspension notification and appeal information (approved 20 November 2026)
 
 When an account is suspended, the platform should notify the user by email. The notice should explain that the account has been suspended, provide the reason to the extent that it can safely and appropriately be disclosed, and explain how the user can contact the administration or submit an appeal. The notification should avoid exposing sensitive security-detection details that could undermine platform safety. The suspension decision, reason, acting administrator and timestamps must remain in the audit trail. Exact appeal workflow, response deadlines and notification templates remain TBD.
+
+
+#### Suspension appeals (approved 20 November 2026)
+
+A suspended user may submit an appeal explaining why they believe the suspension was incorrect. An administrator should review the appeal and decide whether to uphold or remove the suspension. Where reasonably possible, the appeal should be reviewed by an administrator other than the person who made the original suspension decision, to support impartiality. The appeal submission, reviewer, decision, reason and relevant timestamps should be recorded for audit purposes. Exact appeal submission limits, review deadlines, notification templates and escalation process remain TBD.
