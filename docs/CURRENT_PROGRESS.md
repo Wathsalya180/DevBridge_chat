@@ -359,3 +359,28 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - These were library smoke tests only. No registration endpoint, login endpoint, token-protected route, email delivery or production secret configuration has been implemented yet.
 - Agreed registration baseline: public roles are `DEVELOPER` and `COMPANY`; public registration must not allow `ADMIN`. Developer accounts select `STUDENT` or `PROFESSIONAL`. Company profiles start with `PENDING` verification. User and matching profile records must be created atomically in one database transaction. Passwords are stored only as secure hashes. Primary-email verification is a separate workflow after registration.
 - Next: design and implement the registration request schemas and service in small, testable steps, then add the registration API route and tests.
+
+
+## 11.18 Common foundation, architecture and two-person incremental plan agreed (20 November 2026)
+
+- The user confirmed the sequence: complete the common foundation first, then independently develop assigned modules, followed by planned integration.
+- The user clarified that the team divides both responsibilities and the project into increments. Both collaborators are full-stack module owners, not a frontend/backend pair. Each module owner handles UI/UX, frontend, backend, database/SQL, APIs, tests and documentation.
+- Earlier “debate chat” allocation recovered:
+  - **Person 1:** developer registration/profile; company demo-project publishing; GitHub URL submissions; AI evaluation engine/static code analysis; performance history/ranking; live-project publishing; later execution workspace, progress and feedback.
+  - **Person 2:** company registration/profile; project discovery/browsing; ZIP submissions; rubric/criteria handling, scoring and evaluation-report storage/presentation; Premium eligibility/subscription; live-project applications; later admin dashboard, user management, verification, moderation and configuration.
+  - **Joint:** Sprint 0 foundation; admin authentication/RBAC foundation; common submission schema; unified evaluation contract/integration; Premium-pathway and entitlement integration; marketplace restrictions; API/database contracts; reviews, security/privacy, documentation standards, final testing and deployment.
+- Adopted increment sequence:
+  - **Sprint 0:** shared architecture, full database design/ERD, API conventions, repository structure, Git workflow and quality standards.
+  - **Sprint 1:** accounts and profiles.
+  - **Sprint 2:** demo marketplace.
+  - **Sprint 3:** submissions (GitHub and ZIP paths plus shared submission contract).
+  - **Sprint 4:** AI evaluation (engine and rubric/report responsibilities plus shared integration).
+  - **Sprint 5:** performance/ranking and Premium/eligibility/subscription.
+  - **Sprint 6:** live-project publishing and applications.
+  - **Sprint 7:** execution/progress/feedback and administration/operations.
+  - **Sprint 8:** final integration, testing, security/privacy review, documentation and deployment.
+- Person 1 and Person 2 are neutral allocation labels. The collaborators still need to map the labels to themselves and agree sprint durations and acceptance criteria.
+- Added `docs/SYSTEM_ARCHITECTURE.md` to this repository. It documents the logical architecture, layers, modules, product rules, data flows, ownership, increments, shared conventions, implementation baseline and open decisions.
+- Updated the application repository root `README.md` with the product overview, stack, team approach, incremental delivery, architecture link and current status.
+- The five current database tables are an implemented initial shared core, not the complete platform schema. Sprint 0 must design and review the full platform ERD and future domain tables before independent module feature development. Add later schema changes through new Alembic revisions; do not rewrite the applied initial migration.
+- No feature API was implemented in this planning milestone. Continue with shared architecture/database/API/Git foundation work rather than starting registration feature coding immediately.
