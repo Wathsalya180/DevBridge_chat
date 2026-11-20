@@ -111,6 +111,12 @@ The email column stores the personal login email, not the university email. The 
 
 The proposed developer profile includes optional GitHub, LinkedIn, portfolio website, Instagram profile and profile-image URL fields. None of these links or the profile image is required; developers, including students who do not yet have a portfolio, may leave them empty and add them later. The complete developer_profiles schema is still under review and has not been approved or implemented.
 
+
+
+#### developer_profiles table (design approved)
+
+The proposed developer profile design has been approved, including the following fields: user_id (UUID primary key and foreign key to users.id), full_name (VARCHAR(150)), username (VARCHAR(50), unique), developer_type (VARCHAR(20): STUDENT or PROFESSIONAL), university_email (VARCHAR(255), optional while pending verification and not used as the login email), bio (TEXT), profile_image_url (TEXT, optional), github_url (VARCHAR(255), optional), linkedin_url (VARCHAR(255), optional), portfolio_url (VARCHAR(255), optional), instagram_url (VARCHAR(255), optional), created_at (TIMESTAMPTZ) and updated_at (TIMESTAMPTZ). The profile is one-to-one with users. Optional profile/social links and the profile image may be left empty. University email is optional for professionals and subject to the separate student-verification workflow. This is an approved design; exact defaults, constraints, indexes and implementation details remain to be finalized. No ORM model or database table has been implemented yet.
+
 ## 6.3 Relationship concepts
 
 - One company can own multiple projects.
