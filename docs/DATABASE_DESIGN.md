@@ -209,3 +209,8 @@ Only developer accounts whose current `developer_type` is `STUDENT` may submit n
 - A rejected company may update/resubmit its verification information for another admin review; the review history should be retained when the verification-review feature is designed.
 - Only companies with `verification_status = VERIFIED` may publish live projects.
 - Backend authorization must enforce these rules; hiding UI actions is not sufficient.
+
+
+#### Student verified-status rule (approved 20 November 2026)
+
+A developer is considered a verified student only when both checks are complete: (1) the university email address has been successfully verified, and (2) an admin has approved at least one student-enrollment document. Completing only one check is insufficient; student verification remains pending until both conditions are satisfied. The backend must calculate/enforce this status from the two independent verification outcomes.
