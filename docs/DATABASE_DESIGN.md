@@ -195,3 +195,8 @@ As of 20 November 2026, the user has approved the proposed designs for all five 
 - `users.email` must be unique case-insensitively, so addresses that differ only by letter case are treated as the same login email.
 - `developer_profiles.username` must be unique case-sensitively. Usernames that differ only by letter case (for example, `Student123` and `student123`) are distinct values.
 - Every DEVELOPER account must have exactly one corresponding `developer_profiles` row, and every COMPANY account must have exactly one corresponding `company_profiles` row. The corresponding profile record should be created automatically as part of registration. Each profile remains one-to-one with its `users` row. The implementation must ensure registration and profile creation succeed or fail together.
+
+
+#### Student verification eligibility rule (approved 20 November 2026)
+
+Only developer accounts whose current `developer_type` is `STUDENT` may submit new student-enrollment verification documents. If a developer later changes their type to `PROFESSIONAL`, existing student-verification records and review history are retained, but new student-enrollment submissions are not accepted while the account is classified as PROFESSIONAL. This eligibility rule must be enforced by the backend; the database schema may add supporting constraints where appropriate.
