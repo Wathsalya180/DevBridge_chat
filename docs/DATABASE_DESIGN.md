@@ -43,16 +43,17 @@ These are logical areas, not a finalized entity/table list.
 - The backend must enforce this restriction. It must not trust a role supplied by a public registration request; the accepted public roles are explicitly allow-listed as `DEVELOPER` and `COMPANY`.
 - The exact secure provisioning mechanism for the first administrator account remains to be selected (for example, a controlled one-time setup/seed process).
 
-
 ### Student verification
 
-- Student accounts must complete both university-email verification and university-enrollment proof verification.
+- Student developers must complete both university-email verification and university-enrollment proof verification to receive verified-student status.
+- A student may use the platform while verification is pending. They may create and build their developer profile, browse projects, submit demo projects and build performance history. Pending verification does not itself block ordinary developer activity.
+- Until both checks are approved, the account must not be represented as a verified student and must not receive benefits or permissions that explicitly require verified-student status. The exact list of such restricted benefits/permissions remains to be defined.
 - University-email verification should use a short-lived, single-use verification link or code sent to the student's university email address. Store only a secure hash of the verification token/code where practical, together with its expiry and consumption state; do not store reusable plaintext verification secrets.
 - Email verification confirms control of the university mailbox. It does not, by itself, prove current enrollment.
 - The student must also submit proof such as a student ID or official enrollment/confirmation letter. Proof files should be stored in controlled file/object storage; the database should store metadata and a protected storage reference, not the document bytes.
 - A verification record should track document type, submission time, review status, reviewer (an administrator), review time and rejection reason where applicable. Keep an auditable history of resubmissions/decisions rather than overwriting prior decisions.
 - University email domains may vary. Domain matching can be a supporting check, but must not replace the proof review unless a trusted institution/domain verification process is established.
-- Exact accepted file types, retention period, reviewer workflow and what a student can access while verification is pending remain to be decided.
+- Exact accepted file types, retention period and reviewer workflow remain to be decided.
 
 ## 6.3 Relationship concepts
 
