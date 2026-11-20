@@ -200,3 +200,8 @@ The following consolidated decisions are the current approved policy and superse
 - **Database consistency:** enforce required fields, foreign keys, valid roles/statuses/verification values, case-insensitive uniqueness for `users.email`, case-sensitive uniqueness for `developer_profiles.username`, atomic user/profile registration, transactions for related writes, timezone-aware `TIMESTAMPTZ` values with a consistent UTC convention, and backend authorization plus appropriate database constraints.
 
 These policies are design approvals. They do not mean the five ORM models, migration or tables have been implemented. The consolidated policy is recorded here as the authoritative current decision set; older conflicting progress notes should be treated as superseded.
+
+
+#### Email verification invalidation timestamp (approved 20 November 2026)
+
+Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new verification challenge is issued for the same user and verification purpose, mark the previously active challenge as invalidated by setting this timestamp. A challenge is usable only when it is unexpired, not already verified, and not invalidated. Keep previous challenge rows for history. Enforce at most one active challenge per user and verification purpose through the database where practical, and enforce token expiry, single-use behavior and resend rate limits in backend logic. This is an approved schema addition; it does not mean the ORM model or table has been implemented.
