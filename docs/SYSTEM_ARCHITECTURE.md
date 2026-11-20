@@ -100,3 +100,8 @@ The MVP should statically inspect code and documentation. Do not run untrusted c
 - Limit file sizes and accepted file types.
 - Avoid exposing private repository content or evaluation data to unauthorized users.
 - Log important administrative and subscription events without logging secrets.
+
+
+## 3.8 Shared skills and technology catalogue
+
+DevBridge uses one shared skills catalogue across developer profiles, demo projects and live projects. Developers associate catalogue skills with their profiles through a developer-skill relationship; companies associate the same catalogue skills with projects through project-skill requirements. Each project requirement distinguishes required from preferred skills. This supports future discovery and matching without duplicating technology names across modules. The detailed schema is documented in `DATABASE_DESIGN.md`; the skill entities remain planned and are not implemented.
