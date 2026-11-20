@@ -219,3 +219,8 @@ A developer is considered a verified student only when both checks are complete:
 #### University-email change rule (approved 20 November 2026)
 
 A student may change their university email address, but the new address must be verified again. When the address changes, university-email verification returns to pending, so the developer is not considered a verified student until the new address is verified. Existing student-enrollment document records and their review history are retained; an already approved document remains on record. The backend must invalidate the previous university-email verification state and issue a new verification challenge for the replacement address.
+
+
+#### Student-to-professional account transition (approved 20 November 2026)
+
+A developer may change their `developer_type` from `STUDENT` to `PROFESSIONAL` (for example, after graduation). This is an update to the existing developer profile, not a new account. Preserve the same user/profile identity and all historical records, including past commitments, activities, projects, applications, submissions, evaluations, performance/ranking history, Premium eligibility history, and student-verification records. Do not delete, reset, or recreate these records because of the type change. While classified as `PROFESSIONAL`, the developer cannot submit new student-enrollment verification documents. Backend authorization and any type-dependent eligibility rules must respect the updated type without altering historical records.
