@@ -244,3 +244,8 @@ Some records may need to be retained where necessary for legitimate security, au
 #### Reactivation of deactivated accounts (approved 20 November 2026)
 
 A user may request reactivation of a deactivated account, provided the account has not completed the permanent deletion/anonymization process. Reactivation restores access to the same account rather than creating a new identity. The backend must verify the user's identity and enforce any applicable security checks before restoring access. If the user selected deletion of personal details/activity and that process has already been completed, the account cannot simply be reactivated; the person would need to register again, and deleted or anonymized history must not be promised as recoverable. Exact reactivation verification steps and any waiting/grace period remain TBD.
+
+
+#### Administrator account suspension and reinstatement (approved 20 November 2026)
+
+Administrators may suspend accounts that violate DevBridge's rules or require security review. A suspended user must not be able to log in or use platform features while the suspension is active. Suspension must not delete or alter the user's historical projects, applications, submissions, evaluations, commitments or performance records. An authorized administrator may remove the suspension after review, restoring access subject to any other account restrictions. The backend must enforce suspension consistently across authentication and protected API operations and record the reason, acting administrator and timestamps in an audit trail. Exact suspension reasons, appeal process, notification policy and whether suspensions may be time-limited remain TBD.
