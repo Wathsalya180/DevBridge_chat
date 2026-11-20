@@ -354,3 +354,34 @@ The platform will include one shared, normalized skills/technology catalogue. De
 - Minimum proficiency, years of experience and importance/weight are optional design candidates; decide whether they are needed before finalizing columns.
 - Skill matching may later support project discovery and developer recommendations, but matching/ranking algorithms are not part of this schema decision.
 - These are approved conceptual entities and relationships, not implemented SQLAlchemy models or PostgreSQL tables.
+
+
+## 6.4 Project categories and shared project model (category decision approved, 20 November 2026)
+
+### Shared project record
+
+Use one common `projects` entity for both DEMO and LIVE projects. A `project_type` attribute distinguishes the two types. Shared information belongs on the common project record; type-specific workflows and records belong in related entities rather than duplicating the project core.
+
+The shared project record is expected to hold information such as its owning company, title, description, difficulty, publication/status state, and relevant dates. Exact columns, allowed values, constraints and indexes remain to be designed.
+
+### Multiple categories per project
+
+A project may belong to more than one category. For example, an AI-powered shopping website may be categorized under both Artificial Intelligence and Web Development.
+
+Proposed entities and relationships:
+
+| Entity | Purpose |
+|---|---|
+| `categories` | Canonical category catalogue |
+| `project_categories` | Bridge table associating projects with one or more categories |
+| `projects` | Shared DEMO/LIVE project record |
+
+This is a many-to-many relationship: each project can have multiple categories, and each category can be associated with multiple projects. Enforce uniqueness of each project/category pair to prevent duplicate assignments.
+
+### Other related project entities under consideration
+
+- `project_requirements`: detailed requirements, tasks and expected outcomes for a project.
+- `project_attachments`: metadata and protected storage references for supporting documents/files.
+- `project_skill_requirements`: previously approved shared skill-catalogue association, distinguishing required and preferred skills.
+
+The project-category decision is approved. The complete column-level schema, category governance, project statuses, publication rules and type-specific fields remain to be reviewed. These are conceptual designs only; no project tables or migrations have been created.
