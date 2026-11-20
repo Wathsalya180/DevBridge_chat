@@ -253,3 +253,22 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - Source commit and push verified: `1372d65` — “Add CompanyProfile SQLAlchemy model”. The GitHub `main` branch was checked and `backend/app/models/company_profile.py` is present.
 - This confirms the ORM model and metadata registration only. No Alembic revision has been generated or applied, and no application tables have yet been created in PostgreSQL.
 - Next: implement and verify the remaining two approved models (`StudentVerification` and `EmailVerification`) before generating and reviewing the first Alembic migration.
+
+
+## 11.12 Fourth SQLAlchemy model implemented and verified (20 November 2026)
+
+<badge color="success">StudentVerification ORM model registered, metadata and foreign keys verified; source pushed</badge>
+
+- Created `backend/app/models/student_verification.py` with the `StudentVerification` model mapped to `student_verifications`.
+- Implemented the approved UUID v4 primary key; developer profile foreign key; document type; protected file-storage reference and file metadata; review status; submission/review timestamps; nullable admin reviewer; optional rejection reason; and creation/update timestamps.
+- Added `ck_student_verifications_document_type`, allowing `STUDENT_ID`, `ENROLLMENT_LETTER` or `OTHER`.
+- Added `ck_student_verifications_status`, allowing `PENDING`, `APPROVED` or `REJECTED`.
+- The developer foreign key targets `developer_profiles.user_id`; the optional reviewer foreign key targets `users.id`.
+- Updated `backend/app/models/__init__.py` to import `StudentVerification` alongside `User`, `DeveloperProfile` and `CompanyProfile`.
+- Verified Python syntax using `python -m py_compile .\\app\\models\\student_verification.py`.
+- Verified SQLAlchemy metadata registration: all four implemented tables (`users`, `developer_profiles`, `company_profiles` and `student_verifications`) were discovered. Both named student-verification check constraints were present.
+- Verified both foreign-key targets: `developer_profiles.user_id` and `users.id`. No separate student-verification indexes are currently defined.
+- Source commit and push verified: `43f3f68` — “Add StudentVerification SQLAlchemy model”. The GitHub `main` branch was checked and both `student_verification.py` and the updated `models/__init__.py` are present.
+- Actual document bytes must be stored in protected external file/object storage; `file_url` is a protected storage reference, not the document contents.
+- This confirms the ORM model and metadata registration only. No Alembic revision has been generated or applied, and no application tables have yet been created in PostgreSQL.
+- Next: implement and verify the final approved initial model, `EmailVerification`, then perform a consolidated schema review before generating and reviewing the first Alembic migration.
