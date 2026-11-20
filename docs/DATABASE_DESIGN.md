@@ -267,3 +267,6 @@ A user may submit a maximum of three appeals for each individual suspension deci
 
 
 **Appeal limit (approved 20 November 2026):** A user may submit only one appeal for each suspension decision. A later, separate suspension decision creates a new appeal opportunity. The platform must prevent duplicate appeals for the same suspension.
+
+
+**Account access while an appeal is pending (approved 20 November 2026):** The account remains suspended while the appeal is under review. Access is restored only if the appeal is accepted and an authorized administrator removes the suspension.
