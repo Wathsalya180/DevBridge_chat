@@ -85,11 +85,12 @@
 - Eligibility Pathway B: at least 10 successful difficult projects and at least 80% in a practical programming exam.
 - Performance/ranking factors discussed: quality, difficulty, success rate, consistency, deadlines and company evaluation. Exact weights are undecided.
 - Team division: module/vertical-feature ownership, not a permanent frontend/backend split.
+- Developer account classification: the platform role is `DEVELOPER`, with a separate developer type of `STUDENT` or `PROFESSIONAL`. A developer may change type later (for example, after graduating and entering professional work) without creating a new account or losing submissions, evaluations, performance/ranking history or Premium eligibility. Exact change-validation requirements remain TBD.
 
 ## 11.6 Open decisions / blockers
 
 - Finalize the initial database schema/ER diagram and identify the first model module before generating the first Alembic migration.
-- Decide exact auth approach and role model.
+- Decide exact authentication approach. The platform role categories and developer subtype distinction are agreed; detailed authorization rules remain to be designed.
 - Decide whether unverified companies may publish demo projects.
 - Define rubric versioning and submission retry rules.
 - Choose AI provider/model and structured output contract.
