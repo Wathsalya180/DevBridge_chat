@@ -236,4 +236,20 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - Verified SQLAlchemy metadata registration: both `users` and `developer_profiles` were discovered; the developer-type check and username uniqueness constraints were present; and the foreign key target was confirmed as `users.id`.
 - Source commit and push verified: `b3b17a3` — “Add DeveloperProfile SQLAlchemy model”. The GitHub `main` branch was checked and the model file is present.
 - No Alembic revision has been generated or applied, and no application tables have yet been created in PostgreSQL.
-- Next: implement and verify the remaining three approved models (`CompanyProfile`, `StudentVerification` and `EmailVerification`) before generating and reviewing the first Alembic migration.
+- Next: implement and verify the remaining two approved models (`StudentVerification` and `EmailVerification`) before generating and reviewing the first Alembic migration.
+
+
+## 11.11 Third SQLAlchemy model implemented and verified (20 November 2026)
+
+<badge color="success">CompanyProfile ORM model registered and verified; source pushed</badge>
+
+- Created `backend/app/models/company_profile.py` with the `CompanyProfile` model mapped to `company_profiles`.
+- Implemented the approved shared UUID primary key and foreign key from `company_profiles.user_id` to `users.id`, enforcing the one-to-one profile key relationship.
+- Implemented the approved company name, optional registration number, public contact email, optional website URL, optional description, optional logo URL, industry, verification status, and creation/update timestamps.
+- Added the `ck_company_profiles_verification_status` check constraint, allowing only `PENDING`, `VERIFIED` or `REJECTED`. The ORM default for new profiles is `PENDING`.
+- Updated `backend/app/models/__init__.py` to import `CompanyProfile` alongside `User` and `DeveloperProfile`.
+- Verified Python syntax using `python -m py_compile .\\app\\models\\company_profile.py`.
+- Verified SQLAlchemy metadata registration: `users`, `developer_profiles` and `company_profiles` were discovered; the company verification-status check constraint was present; and the foreign key target was confirmed as `users.id`. No separate company indexes are currently defined.
+- Source commit and push verified: `1372d65` — “Add CompanyProfile SQLAlchemy model”. The GitHub `main` branch was checked and `backend/app/models/company_profile.py` is present.
+- This confirms the ORM model and metadata registration only. No Alembic revision has been generated or applied, and no application tables have yet been created in PostgreSQL.
+- Next: implement and verify the remaining two approved models (`StudentVerification` and `EmailVerification`) before generating and reviewing the first Alembic migration.
