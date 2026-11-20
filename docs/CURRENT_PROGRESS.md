@@ -289,3 +289,15 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - Backend implementation must invalidate an expired challenge before issuing a replacement for the same user and purpose, because the partial index predicate checks the verification and invalidation timestamps, not `expires_at`. Token expiry, single-use consumption, 15-minute lifetime and resend rate limiting remain backend responsibilities.
 - This completes implementation and registration of the five initial ORM models. It does not mean a migration revision has been generated/applied or that application tables have been created in PostgreSQL.
 - Next: perform a consolidated review of all five models, relationships, constraints, indexes and approved cross-table rules. Only after resolving review findings should the first Alembic migration be generated and reviewed.
+
+
+## 11.14 Student verification constraint reviewed and pushed (20 November 2026)
+
+<badge color="success">File-size constraint compiled and registered; source push reported by user</badge>
+
+- Updated `backend/app/models/student_verification.py` to add the named check constraint `ck_student_verifications_file_size`, requiring `file_size_bytes >= 0`.
+- Verified Python syntax with `python -m py_compile .\\app\\models\\student_verification.py`; compilation completed without errors.
+- Verified SQLAlchemy metadata by importing `StudentVerification`; the constraint list included `ck_student_verifications_file_size` alongside the document-type and status constraints.
+- The user confirmed that the change was committed and pushed to the application repository. The commit hash and remote push output were not supplied in this conversation.
+- No Alembic revision has been generated or applied, and no application tables have been created in PostgreSQL.
+- Next: continue the consolidated review of all five initial ORM models, relationships, constraints, indexes and cross-table rules before generating the first migration.
