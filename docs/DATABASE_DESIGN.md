@@ -318,3 +318,8 @@ The following consolidated decisions are the current approved policy and superse
 - Enforce ownership and authorization in backend logic as well as appropriate database constraints.
 - These are policy decisions; implementation details and exact constraints/indexes are to be finalized during the schema review.
 
+
+
+#### Email verification invalidation timestamp (approved 20 November 2026)
+
+Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new verification challenge is issued for the same user and verification purpose, mark the previously active challenge as invalidated by setting this timestamp. A challenge is usable only when it is unexpired, not already verified, and not invalidated. Keep previous challenge rows for history. Enforce at most one active challenge per user and verification purpose through the database where practical, and enforce token expiry, single-use behavior and resend rate limits in backend logic. This is an approved schema addition; it does not mean the ORM model or table has been implemented.
