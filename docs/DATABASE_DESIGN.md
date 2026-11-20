@@ -229,3 +229,13 @@ A developer may change their `developer_type` from `STUDENT` to `PROFESSIONAL` (
 #### Professional-to-student account transition (approved 20 November 2026)
 
 A developer classified as `PROFESSIONAL` may change their `developer_type` back to `STUDENT` (for example, when enrolling in a university program). This updates the existing developer profile; it does not create a new account. All historical records, including prior commitments, activities, projects, applications, submissions, evaluations, performance/ranking history, Premium eligibility history, and previous student-verification records, remain unchanged. To regain verified-student status, the developer must verify their current university email and obtain admin approval for an enrollment document again. Until both checks are complete, student verification remains pending. The backend must enforce the same student verification and document-submission rules used for other student accounts.
+
+
+#### Account deactivation, history retention and deletion choice (approved 20 November 2026)
+
+When a user requests account deletion, the platform should present a clear choice:
+
+1. **Deactivate account and retain past activity:** deactivate the account and prevent further login/use, while retaining the user's historical project, application, submission, evaluation, commitment and performance records as permitted by the platform's retention policy.
+2. **Deactivate account and delete personal details/past activity where possible:** remove personal profile information and delete activity data that can safely be deleted. Where deleting a historical record would damage the integrity of shared project, company or evaluation records, anonymize or de-identify the user's personal association instead of deleting the shared record.
+
+Some records may need to be retained where necessary for legitimate security, audit, financial, dispute-resolution or legal obligations. Retain only the necessary information for the applicable purpose and retention period; do not use this as a reason to keep all personal data indefinitely. Exact retention periods, legal basis, anonymization design, deletion workflow and any confirmation/grace period remain TBD and must be designed before implementation. The backend must enforce the selected choice consistently across related records, files and other storage systems.
