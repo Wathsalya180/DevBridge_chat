@@ -188,3 +188,10 @@ The email-verification challenge design has been approved. It supports two separ
 #### Initial five-table design review complete
 
 As of 20 November 2026, the user has approved the proposed designs for all five initial tables: users, developer_profiles, company_profiles, student_verifications and email_verifications. These approvals cover the proposed columns and intended behavior; exact database constraints, defaults, indexes, enum/check-constraint strategy and some operational policies still need to be finalized during implementation. No ORM models, migration revision or application tables have been created yet.
+
+
+#### Case sensitivity and profile cardinality decisions (approved 20 November 2026)
+
+- `users.email` must be unique case-insensitively, so addresses that differ only by letter case are treated as the same login email.
+- `developer_profiles.username` must be unique case-sensitively. Usernames that differ only by letter case (for example, `Student123` and `student123`) are distinct values.
+- Every DEVELOPER account must have exactly one corresponding `developer_profiles` row, and every COMPANY account must have exactly one corresponding `company_profiles` row. The corresponding profile record should be created automatically as part of registration. Each profile remains one-to-one with its `users` row. The implementation must ensure registration and profile creation succeed or fail together.
