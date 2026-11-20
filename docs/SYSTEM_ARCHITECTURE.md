@@ -115,3 +115,16 @@ Demo and live projects use a shared `projects` model, distinguished by project t
 ### Project publishing lifecycle
 
 Companies can save projects as drafts before publication. The shared project lifecycle is DRAFT, PUBLISHED, CLOSED and ARCHIVED, with project-type-specific backend rules. A published project automatically becomes CLOSED when its deadline passes; the company may also close it manually earlier. The backend must prevent new submissions/applications after closure. Only VERIFIED companies may publish LIVE projects. Scheduling, timezone and deadline-extension details remain to be designed; this lifecycle is not yet implemented.
+
+
+## 3.10 Additional approved product and engineering decisions (20 November 2026)
+
+- **Lifecycle controls:** Deadline extensions are allowed only while a project is `PUBLISHED`. Reopening a `CLOSED` project requires a company request and admin approval. Companies may edit published projects, but material deadline, requirement and rubric changes notify affected participants. Rubric versions are preserved.
+- **Cancellation and withdrawal history:** A company may close/cancel its project early without deleting existing submissions, applications or history. Developers can see company project-cancellation history/counts. A developer's own mid-project withdrawal is separately recorded on that developer's profile/performance history. Ranking and Premium consequences of withdrawals/cancellations remain undecided.
+- **Late submissions and evaluation:** The company/project owner chooses the late-submission policy and communicates it before submissions. Multiple attempts are allowed until the deadline; the latest valid submission is evaluated by default. AI evaluation begins immediately after a valid submission.
+- **Visibility:** Demo projects are publicly viewable. The company/project owner controls live-project visibility; exact audience levels and access rules remain to be designed and enforced by the backend.
+- **Attachments and catalogues:** Project resources support both uploads and external links. Users may suggest skills for admin approval; admins manage the canonical category catalogue.
+- **Notifications, audit and privacy:** Support in-app and email notifications; log important administrative, company and security actions. Account deletion provides a user choice between the agreed approaches, subject to the grace period, retention obligations and legal/privacy review.
+- **Team and engineering workflow:** Two-week sprints; rebalance module ownership before Sprint 1; REST/JSON APIs; Alembic-only schema migrations; feature branches and reviewed pull requests before merging into `main`.
+
+These are approved design decisions, not claims that the associated features are implemented. See `DATABASE_DESIGN.md` for data implications and remaining detailed rules.
