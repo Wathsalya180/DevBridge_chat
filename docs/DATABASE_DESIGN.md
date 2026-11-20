@@ -35,6 +35,13 @@ These are logical areas, not a finalized entity/table list.
 - A developer may change their type from `STUDENT` to `PROFESSIONAL` later. The account identity and historical project submissions, evaluations, performance records, ranking history and Premium eligibility must remain associated with the same developer account. The change should be recorded for audit/history where appropriate.
 - Exact validation rules and whether supporting evidence is required for a type change remain to be defined.
 
+### Registration and administrator access
+
+- Public registration is allowed only for `DEVELOPER` and `COMPANY` accounts.
+- `ADMIN` remains a valid platform-level role, but administrator accounts must be provisioned separately through a secure, administrator-controlled process. There is no public administrator registration option.
+- The backend must enforce this restriction. It must not trust a role supplied by a public registration request; the accepted public roles are explicitly allow-listed as `DEVELOPER` and `COMPANY`.
+- The exact secure provisioning mechanism for the first administrator account remains to be selected (for example, a controlled one-time setup/seed process).
+
 ## 6.3 Relationship concepts
 
 - One company can own multiple projects.
