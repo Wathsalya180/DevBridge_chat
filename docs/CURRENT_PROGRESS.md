@@ -393,3 +393,13 @@ Add nullable `invalidated_at TIMESTAMPTZ` to `email_verifications`. When a new v
 - Proposed conceptual entities: `skills` (canonical catalogue), `developer_skills` (developer-to-skill association with optional self-reported proficiency details), and `project_skill_requirements` (project-to-skill association with required/preferred designation and optional minimum proficiency).
 - The many-to-many relationships, reuse across project types, duplicate-skill prevention, category/alias curation and future discovery/matching use are recorded in `docs/DATABASE_DESIGN.md`.
 - These are conceptual design decisions only. No new ORM models, tables or migrations were created.
+
+
+## 11.20 Shared project model and multiple categories approved conceptually (20 November 2026)
+
+- The user approved one shared conceptual `projects` entity for DEMO and LIVE project types, with type-specific workflows handled by related entities.
+- The user approved multiple categories per project.
+- Proposed category entities: `categories` (canonical catalogue) and `project_categories` (many-to-many bridge); each project/category pair should be unique.
+- The project-domain concept also includes `project_requirements`, `project_attachments` and the already-approved `project_skill_requirements`.
+- These decisions and open schema details are documented in `docs/DATABASE_DESIGN.md` and `docs/SYSTEM_ARCHITECTURE.md`.
+- This is conceptual design only. No new project ORM models, database tables or migrations were created.
